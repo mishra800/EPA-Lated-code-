@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EPA EVOLVE Professional Alliance</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="real-time-dashboard.css">
+    <link rel="stylesheet" href="dashboard-responsive-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <button class="mobile-sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <img src="images/epa-logo.png" alt="EPA - EVOLVE Professional Alliance" class="logo-img">
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="nav-dropdown">
+                <label for="serviceYear">Services Year:</label>
+                <select id="serviceYear" class="year-dropdown">
+                    <option value="2025" selected>2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+            <a href="https://buy.stripe.com/6oU4gB8Rocaw6bQgYR3AY00" target="_blank" class="btn-make-payment"
+                style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fas fa-credit-card"></i>
+                <span>Make Payment</span>
+            </a>
+        </div>
+        <div class="nav-right">
+            <div class="client-id" id="clientIdDisplay">Client ID: Loading...</div>
+            <div class="profile-dropdown">
+                <button class="btn-profile" id="profileBtn">
+                    <i class="fas fa-user"></i> PROFILE
+                    <i class="fas fa-chevron-down profile-arrow"></i>
+                </button>
+                <div class="profile-dropdown-content" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h4 id="profileName">John Doe</h4>
+                            <p id="profileEmail">john.doe@example.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="#" class="profile-menu-item" id="editProfileBtn">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit Profile</span>
+                        </a>
+                        <a href="#" class="profile-menu-item" id="changePasswordBtn">
+                            <i class="fas fa-key"></i>
+                            <span>Change Password</span>
+                        </a>
+                        <div class="profile-divider"></div>
+                        <a href="#" class="profile-menu-item logout-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <a href="#" class="sidebar-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule Meeting</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Tax Organizer</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Upload Documents</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-calculator"></i>
+                    <span>Tax Summary</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Tax Document</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Calendar Backdrop -->
+            <div class="calendar-backdrop" id="calendarBackdrop"></div>
+
+            <!-- Main Content -->
+            <main class="main-content" id="mainContent">
+                <div id="dashboardContent">
+                    <!-- Content will be loaded dynamically based on sidebar selection -->
+                    <div class="dashboard-loading">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <p>Loading dashboard...</p>
+                    </div>
+                </div>
+
+                <!-- Schedule Meeting Content -->
+                <div class="schedule-meeting-content" id="scheduleMeetingContent">
+                    <div class="meeting-container">
+                        <div class="meeting-header">
+                            <h2><i class="fas fa-calendar-alt"></i> Schedule Meeting</h2>
+                        </div>
+                        <div class="meeting-content">
+                            <div class="meeting-grid">
+                                <div class="calendar-container">
+                                    <div class="calendar-header">
+                                        <button class="calendar-nav" id="prevMonth"><i
+                                                class="fas fa-chevron-left"></i></button>
+                                        <h3 id="currentMonth">December 2025</h3>
+                                        <button class="calendar-nav" id="nextMonth"><i
+                                                class="fas fa-chevron-right"></i></button>
+                                    </div>
+                                    <div class="calendar-grid">
+                                        <div class="calendar-day-header">Sun</div>
+                                        <div class="calendar-day-header">Mon</div>
+                                        <div class="calendar-day-header">Tue</div>
+                                        <div class="calendar-day-header">Wed</div>
+                                        <div class="calendar-day-header">Thu</div>
+                                        <div class="calendar-day-header">Fri</div>
+                                        <div class="calendar-day-header">Sat</div>
+                                        <div id="calendarDays" class="calendar-days-grid"></div>
+                                    </div>
+                                </div>
+                                <div class="time-slots-container">
+                                    <h3>Available Time Slots</h3>
+                                    <div class="timezone-selector">
+                                        <label for="timezone">Time Zone:</label>
+                                        <select id="timezone">
+                                            <option value="EST">EST (Eastern)</option>
+                                            <option value="CST">CST (Central)</option>
+                                            <option value="MST">MST (Mountain)</option>
+                                            <option value="PST">PST (Pacific)</option>
+                                        </select>
+                                    </div>
+                                    <div id="timeSlots" class="time-slots">
+                                        <p class="select-date-msg">Please select a date to view available time slots</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meeting-footer">
+                                <button class="btn-confirm-meeting" disabled>Confirm Meeting</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Documents Content -->
+                <div class="upload-documents-content" id="uploadDocumentsContent">
+                    <div class="upload-container">
+                        <div class="upload-header">
+                            <h2><i class="fas fa-cloud-upload-alt"></i> Upload Documents - For Service: <span
+                                    id="uploadYear">2025</span></h2>
+                            <p class="upload-subtitle">Upload the entire source (Income & Expenditure) documents in
+                                order to prepare your tax return.</p>
+                            <p class="upload-help-text">If you find any difficulty in uploading files, please email us
+                                the required documents to <a href="mailto:info@cynergytax.com">info@cynergytax.com</a>
+                            </p>
+                        </div>
+                        <div class="upload-content">
+                            <!-- Tab Navigation -->
+                            <div class="upload-tabs">
+                                <button class="tab-button active" data-tab="documents">
+                                    <i class="fas fa-file-upload"></i>
+                                    Upload Documents
+                                </button>
+                                <button class="tab-button" data-tab="status">
+                                    <i class="fas fa-list-check"></i>
+                                    Upload Status
+                                </button>
+                            </div>
+
+                            <!-- Upload Documents Tab -->
+                            <div class="tab-content active" id="documents">
+                                <div class="upload-grid">
+                                    <div class="doc-type-section">
+                                        <h3 class="section-label">Doc Type <span class="required">*</span></h3>
+                                        <div class="doc-type-grid">
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="1">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-invoice"></i>
+                                                    <span>1. W2-WAGE STATEMENT</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="2">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-id-card"></i>
+                                                    <span>2. Personal Identity Proof</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="3">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-alt"></i>
+                                                    <span>3. 1099-INT</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="4">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-invoice-dollar"></i>
+                                                    <span>4. 1099-DIV</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="5">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-receipt"></i>
+                                                    <span>5. 1099-G_State_Tax_Refund</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="6">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-contract"></i>
+                                                    <span>6. 1099-B Broker Statement</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="7">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-globe"></i>
+                                                    <span>7. Foreign Income Certificate</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="8">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-medical"></i>
+                                                    <span>8. 1099-MISC</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="15">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-contract"></i>
+                                                    <span>15. 1099-NEC</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="16">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-invoice"></i>
+                                                    <span>16. Schedule K-1</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="17">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-plus"></i>
+                                                    <span>17. Other Income Documents</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="9">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-money-check-alt"></i>
+                                                    <span>9. 1099-R</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="10">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>10. 1099-R(401-K)</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="11">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-graduation-cap"></i>
+                                                    <span>11. 1098-E</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="12">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                    <span>12. 1098-T</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="13">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-alt"></i>
+                                                    <span>13. Other Documents</span>
+                                                </span>
+                                            </label>
+                                            <label class="doc-type-option">
+                                                <input type="radio" name="docType" value="14">
+                                                <span class="doc-type-label">
+                                                    <i class="fas fa-file-signature"></i>
+                                                    <span>14. 8879</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="upload-right-section">
+                                        <div class="remarks-section">
+                                            <label for="remarks" class="section-label">Remarks:</label>
+                                            <textarea id="remarks" rows="4"
+                                                placeholder="Add any additional notes or comments..."></textarea>
+                                        </div>
+
+                                        <div class="file-upload-section">
+                                            <label class="section-label">Select file to upload:</label>
+                                            <div class="file-upload-area" id="fileUploadArea">
+                                                <input type="file" id="fileInput" multiple hidden>
+                                                <div class="upload-placeholder">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Drag & drop files here or click to browse</p>
+                                                    <span class="file-types">Supported: PDF, JPG, PNG, DOC (Max
+                                                        10MB)</span>
+                                                </div>
+                                                <div id="fileList" class="file-list"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="upload-actions">
+                                            <button class="btn-upload-submit" id="btnUploadSubmit" disabled>
+                                                <i class="fas fa-upload"></i> Upload Documents
+                                            </button>
+                                            <button class="btn-upload-reset" id="btnUploadReset">
+                                                <i class="fas fa-redo"></i> Reset
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload Status Tab -->
+                            <div class="tab-content" id="status">
+                                <div class="upload-status-container">
+                                    <div class="status-header">
+                                        <h3><i class="fas fa-chart-line"></i> Upload Progress & Status</h3>
+                                        <div class="status-summary">
+                                            <div class="status-item">
+                                                <span class="status-count">0</span>
+                                                <span class="status-label">Total Uploads</span>
+                                            </div>
+                                            <div class="status-item">
+                                                <span class="status-count success">0</span>
+                                                <span class="status-label">Completed</span>
+                                            </div>
+                                            <div class="status-item">
+                                                <span class="status-count pending">0</span>
+                                                <span class="status-label">Processing</span>
+                                            </div>
+                                            <div class="status-item">
+                                                <span class="status-count error">0</span>
+                                                <span class="status-label">Failed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="uploaded-docs-section">
+                                        <h3 class="section-label">Uploaded Documents</h3>
+                                        <div id="uploadedDocsList" class="uploaded-docs-list">
+                                            <p class="no-docs-msg">No documents uploaded</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tax Organizer Content -->
+                <div class="tax-organizer-content" id="taxOrganizerContent">
+                    <div class="organizer-container">
+                        <div class="organizer-header-main">
+                            <h2>2025 Tax Organizer</h2>
+                        </div>
+
+                        <form id="taxOrganizerForm">
+                            <!-- Personal Info -->
+                            <div class="form-section-card">
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label class="field-label">Name <span class="required">*</span></label>
+                                        <div class="row-inputs">
+                                            <input type="text" name="firstName" placeholder="First Name" required>
+                                            <input type="text" name="lastName" placeholder="Last Name" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label class="field-label">Email <span class="required">*</span></label>
+                                        <input type="email" name="email" placeholder="example@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-question">
+                                    <label>Did your marital status change in 2025? <span
+                                            class="required">*</span></label>
+                                    <div class="radio-group">
+                                        <label class="radio-option"><input type="radio" name="maritalStatusChange"
+                                                value="yes"> Yes</label>
+                                        <label class="radio-option"><input type="radio" name="maritalStatusChange"
+                                                value="no"> No</label>
+                                    </div>
+                                </div>
+
+                                <div id="maritalStatusDetails"
+                                    style="display: none; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <!-- Filing Status -->
+                                    <div class="form-question">
+                                        <label class="field-label" style="margin-bottom: 15px; display: block;">Filing
+                                            Status <span class="required">*</span></label>
+                                        <div class="radio-group"
+                                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="single"> Single</label>
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="married_separate"> Married Filing Separate</label>
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="widower"> Qualifying Widower</label>
+                                            </div>
+                                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="head_household"> Head of Household</label>
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="married_joint"> Married Filing Jointly</label>
+                                                <label class="radio-option"><input type="radio" name="filingStatus"
+                                                        value="not_sure"> Not Sure</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Taxpayer Info Table -->
+                                    <div class="form-question mt-4">
+                                        <label class="field-label" style="margin-bottom: 15px; display: block;">Please
+                                            update taxpayer(s) information, if required:</label>
+                                        <div style="overflow-x: auto;">
+                                            <table
+                                                style="width: 100%; border-collapse: collapse; background: white; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                                                <thead style="background: #e2e8f0;">
+                                                    <tr>
+                                                        <th style="padding: 12px; text-align: left; width: 15%;"></th>
+                                                        <th
+                                                            style="padding: 12px; text-align: left; font-size: 13px; color: #475569;">
+                                                            Legal Name (First & Last)</th>
+                                                        <th
+                                                            style="padding: 12px; text-align: left; font-size: 13px; color: #475569;">
+                                                            SSN or TIN</th>
+                                                        <th
+                                                            style="padding: 12px; text-align: left; font-size: 13px; color: #475569;">
+                                                            DOB</th>
+                                                        <th
+                                                            style="padding: 12px; text-align: left; font-size: 13px; color: #475569;">
+                                                            Occupation</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                                                        <td
+                                                            style="padding: 12px; font-weight: 500; color: #334155; background: #f1f5f9;">
+                                                            Taxpayer</td>
+                                                        <td style="padding: 8px;"><input type="text" name="taxpayerName"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text" name="taxpayerSSN"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text" name="taxpayerDOB"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text"
+                                                                name="taxpayerOccupation"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            style="padding: 12px; font-weight: 500; color: #334155; background: #f1f5f9;">
+                                                            Spouse</td>
+                                                        <td style="padding: 8px;"><input type="text" name="spouseName"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text" name="spouseSSN"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text" name="spouseDOB"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                        <td style="padding: 8px;"><input type="text"
+                                                                name="spouseOccupation"
+                                                                style="width: 100%; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px;">
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-question">
+                                    <label>Did your address change in 2025?</label>
+                                    <div class="radio-group">
+                                        <label class="radio-option"><input type="radio" name="addressChange"
+                                                value="yes"> Yes</label>
+                                        <label class="radio-option"><input type="radio" name="addressChange" value="no">
+                                            No</label>
+                                    </div>
+                                </div>
+                                <div id="addressChangeDetails"
+                                    style="display: none; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <label class="field-label" style="margin-bottom: 15px; display: block;">Your Address
+                                        (complete if different from last year):</label>
+
+                                    <div class="form-group" style="margin-bottom: 15px;">
+                                        <input type="text" name="newAddressStreet" placeholder="Street Address"
+                                            style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <label
+                                            style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">Street
+                                            Address</label>
+                                    </div>
+
+                                    <div class="form-group" style="margin-bottom: 15px;">
+                                        <input type="text" name="newAddressLine2" placeholder="Street Address Line 2"
+                                            style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <label
+                                            style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">Street
+                                            Address Line 2</label>
+                                    </div>
+
+                                    <div class="form-row" style="display: flex; gap: 20px;">
+                                        <div class="form-group half" style="flex: 1;">
+                                            <input type="text" name="newAddressCity" placeholder="City"
+                                                style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                            <label
+                                                style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">City</label>
+                                        </div>
+                                        <div class="form-group half" style="flex: 1;">
+                                            <input type="text" name="newAddressState" placeholder="State / Province"
+                                                style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                            <label
+                                                style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">State
+                                                / Province</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" name="newAddressZip" placeholder="Postal / Zip Code"
+                                            style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <label
+                                            style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">Postal
+                                            / Zip Code</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Direct Deposit -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Direct Deposit Information</h3>
+                                <div class="form-question">
+                                    <label>The IRS will no longer mail paper tax refund checks. Please indicate how
+                                        would you like to handle a tax refund (if applicable)? <span
+                                            class="required">*</span></label>
+                                    <div class="radio-group vertical">
+                                        <label class="radio-option"><input type="radio" name="refundMethod"
+                                                value="directDeposit"> Direct Deposit for Refund</label>
+                                        <label class="radio-option"><input type="radio" name="refundMethod"
+                                                value="applyOverpayment"> Apply overpayment to 2026 taxes (no
+                                            refund)</label>
+                                    </div>
+                                </div>
+                                <div id="directDepositDetails"
+                                    style="display: none; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div class="form-question">
+                                        <label style="line-height: 1.5; margin-bottom: 15px; display: block;">Would you
+                                            like to use the same banking information that we have on file from last
+                                            year? (Note: if you had issues with your direct deposit last year, please
+                                            select "No" and provide updated banking information).</label>
+                                        <div class="radio-group">
+                                            <label class="radio-option"><input type="radio" name="useSameBankInfo"
+                                                    value="yes"> Yes</label>
+                                            <label class="radio-option"><input type="radio" name="useSameBankInfo"
+                                                    value="no"> No</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dynamic Bank Details (Hidden by default, shown if No is selected) -->
+                                    <div id="newBankDetails" style="display: none; margin-top: 30px;">
+                                        <div class="form-group" style="margin-bottom: 25px;">
+                                            <label class="field-label" style="display: block; margin-bottom: 8px;">Enter
+                                                Bank Routing Number</label>
+                                            <input type="text" name="bankRouting" placeholder="e.g., 23"
+                                                style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                            <span
+                                                style="font-size: 12px; color: #64748b; margin-top: 5px; display: block;">ex:
+                                                122105706</span>
+                                        </div>
+
+                                        <div class="form-group" style="margin-bottom: 25px;">
+                                            <label class="field-label" style="display: block; margin-bottom: 8px;">Enter
+                                                Bank Account Number</label>
+                                            <input type="text" name="bankAccount"
+                                                style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="field-label"
+                                                style="display: block; margin-bottom: 10px;">Checking/Savings:</label>
+                                            <div class="radio-group vertical"
+                                                style="display: flex; flex-direction: column; gap: 10px;">
+                                                <label class="radio-option"><input type="radio" name="bankAccountType"
+                                                        value="checking"> Checking</label>
+                                                <label class="radio-option"><input type="radio" name="bankAccountType"
+                                                        value="savings"> Savings</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dependent Information -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Dependent Information</h3>
+                                <div class="form-question">
+                                    <label>Do you have any children and/or other dependents?</label>
+                                    <div class="radio-group" id="hasDependentsTrigger">
+                                        <label class="radio-option"><input type="radio" name="hasDependents"
+                                                value="yes">
+                                            Yes</label>
+                                        <label class="radio-option"><input type="radio" name="hasDependents" value="no">
+                                            No</label>
+                                    </div>
+                                </div>
+                                <div id="dependentsList"
+                                    style="display: none; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div class="form-question">
+                                        <label style="line-height: 1.5; margin-bottom: 15px; display: block;">Do you
+                                            have new dependents (e.g. birth of a child or adoption) you are claiming in
+                                            2025? Select NO if there are no changes from the prior year. Select YES if
+                                            you are a new client <span class="required">*</span></label>
+                                        <div class="radio-group">
+                                            <label class="radio-option"><input type="radio" name="newDependents"
+                                                    value="yes"> Yes</label>
+                                            <label class="radio-option"><input type="radio" name="newDependents"
+                                                    value="no"> No</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-question mt-4">
+                                        <label style="line-height: 1.5; margin-bottom: 15px; display: block;">Did you
+                                            pay for child care while you worked, looked for work, or while a full-time
+                                            student? Please attach Provider's name, EIN/SSN, address and amount
+                                            paid.</label>
+                                        <div class="radio-group">
+                                            <label class="radio-option"><input type="radio" name="childCare"
+                                                    value="yes"> Yes</label>
+                                            <label class="radio-option"><input type="radio" name="childCare" value="no">
+                                                No</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- New Dependent Details (Hidden by default, shown if "New Dependents" is Yes) -->
+                                    <div id="newDependentDetails" style="display: none; margin-top: 20px;">
+                                        <label class="field-label" style="display: block; margin-bottom: 5px;">Enter
+                                            dependent information: <span class="required">*</span></label>
+
+                                        <div class="dynamic-inputs"
+                                            style="padding: 0; border: none; background: transparent;">
+                                            <div class="row-inputs dependent-complex-row"
+                                                style="background: white; padding: 15px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 15px;">
+                                                <div
+                                                    style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Name</label>
+                                                        <input type="text" name="depName[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Date
+                                                            of Birth</label>
+                                                        <input type="text" name="depDob[]" placeholder="MM-DD-YYYY"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">SSN</label>
+                                                        <input type="text" name="depSsn[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Relation</label>
+                                                        <select name="depRelation[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                            <option value="">Please Select</option>
+                                                            <option value="child">Child</option>
+                                                            <option value="parent">Parent</option>
+                                                            <option value="other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <label
+                                                    style="font-size: 13px; font-weight: 500; color: #334155; margin-bottom: 8px; display: block;">Select
+                                                    all that apply</label>
+                                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                                    <label class="checkbox-item"><input type="checkbox"
+                                                            name="depStudent[]" value="yes"> Full-Time Student</label>
+                                                    <label class="checkbox-item"><input type="checkbox"
+                                                            name="depDisabled[]" value="yes"> Totally/Permanently
+                                                        Disabled</label>
+                                                    <label class="checkbox-item"><input type="checkbox"
+                                                            name="depBlind[]" value="yes"> Legally Blind</label>
+                                                    <label class="checkbox-item"><input type="checkbox"
+                                                            name="depOtherTaxpayer[]" value="yes"> Dependent of Another
+                                                        Taxpayer</label>
+                                                    <label class="checkbox-item"><input type="checkbox" name="depNone[]"
+                                                            value="yes"> None Apply</label>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn-add-row"
+                                                style="background: #94a3b8; color: white;">+ Add Row</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Child Care Details (Hidden by default, shown if "Child Care" is Yes) -->
+                                    <div id="childCareDetails"
+                                        style="display: none; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+                                        <label class="field-label" style="display: block; margin-bottom: 5px;">Childcare
+                                            expenses for children under 13 (daycare, babysitters, etc.). Click "+Add
+                                            Row" to enter data for more than one provider: <span
+                                                class="required">*</span></label>
+
+                                        <div class="dynamic-inputs"
+                                            style="padding: 0; border: none; background: transparent;">
+                                            <div class="row-inputs childcare-complex-row"
+                                                style="background: white; padding: 15px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 15px;">
+                                                <div
+                                                    style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Provider
+                                                            Name</label>
+                                                        <input type="text" name="ccProviderName[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Provider
+                                                            Tax ID</label>
+                                                        <input type="text" name="ccTaxId[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Provider
+                                                            Address</label>
+                                                        <input type="text" name="ccAddress[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                    <div style="flex: 1; min-width: 150px;">
+                                                        <label
+                                                            style="font-size: 12px; color: #64748b; margin-bottom: 4px; display: block;">Amount
+                                                            Paid</label>
+                                                        <input type="number" name="ccAmount[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                    </div>
+                                                </div>
+
+                                                <div style="display: flex; gap: 40px; align-items: flex-start;">
+                                                    <div>
+                                                        <label
+                                                            style="font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 8px; display: block;">Dependent
+                                                            Care FSA</label>
+                                                        <input type="checkbox" name="ccFsa[]" value="yes"
+                                                            style="width: 16px; height: 16px;">
+                                                    </div>
+                                                    <div style="flex: 1; max-width: 300px;">
+                                                        <label
+                                                            style="font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 8px; display: block;">Type
+                                                            of Care</label>
+                                                        <select name="ccType[]"
+                                                            style="width: 100%; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px;">
+                                                            <option value="">Please Select</option>
+                                                            <option value="infant_prek">Infant/Pre-K</option>
+                                                            <option value="child_under_13">Child under 13</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn-add-row"
+                                                style="background: #94a3b8; color: white;">+ Add Row</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Businesses -->
+                                <div class="form-section-card">
+                                    <h3 class="section-title">Businesses</h3>
+                                    <div class="form-question">
+                                        <label>Are you self-employed or do you own a business? <span
+                                                class="required">*</span></label>
+                                        <div class="radio-group" id="hasBusinessTrigger">
+                                            <label class="radio-option"><input type="radio" name="hasBusiness"
+                                                    value="yes">
+                                                Yes</label>
+                                            <label class="radio-option"><input type="radio" name="hasBusiness"
+                                                    value="no">
+                                                No</label>
+                                        </div>
+                                    </div>
+                                    <div class="dynamic-inputs mt-3" id="businessList"
+                                        style="display: none; background: transparent; border: none; padding: 0;">
+                                        <h4
+                                            style="font-size: 16px; color: #334155; margin-bottom: 15px; text-transform: uppercase;">
+                                            BUSINESSES:</h4>
+                                        <p style="font-size: 14px; color: #334155;">
+                                            If you are self-employed or own a business, you must complete our <a
+                                                href="business_organizer.html" target="_blank"
+                                                style="color: #6366f1; text-decoration: underline;">Business
+                                                Organizer</a>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Income, Sales and Debt Information -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Income, Sales and Debt Information</h3>
+                                <p class="section-subtitle">Income tax forms received (check the box if "Yes"):</p>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms" value="w2">
+                                        W-2(s)
+                                        from employer(s). If you switched jobs, or worked for multiple employers, be
+                                        sure to
+                                        provide all W-2s.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="1099r"> 1099-R
+                                        and SSA-1099 (Retirement and Social Security)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms" value="k1">
+                                        Schedule
+                                        K-1 (Income from a partnership, S-corporation, trust, or estate)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="int_div">
+                                        1099-INT, 1099-DIV (Interest and dividends)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="1099b"> 1099-B
+                                        Investment Statement (i.e., Vanguard, Robinhood, Fidelity, Charles Schwab,
+                                        etc.)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="misc_nec">
+                                        1099-MISC/1099-NEC (Royalty, Business, or Other Income)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="1099s"> 1099-S
+                                        (If sold house or other property)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="1099g"> 1099-G
+                                        (Unemployment, sick leave, family leave pay and/or state tax refunds)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="1099c"> 1099-C
+                                        or other information showing canceled debt, such as a credit cards, mortgage, or
+                                        student
+                                        loan(s).</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms" value="5498">
+                                        Form
+                                        5498 showing IRA contributions.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="other"> Other
+                                        income (gambling winnings, jury duty pay, cancellation of debt, etc.)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="incomeForms"
+                                            value="crypto">
+                                        Transactions involving cryptocurrency (Virtual currency)</label>
+                                </div>
+                                <div class="form-question mt-3">
+                                    <label>Do you own a rental property? <span class="required">*</span></label>
+                                    <div class="radio-group" id="hasRentalTrigger">
+                                        <label class="radio-option"><input type="radio" name="hasRental" value="yes">
+                                            Yes</label>
+                                        <label class="radio-option"><input type="radio" name="hasRental" value="no">
+                                            No</label>
+                                    </div>
+                                </div>
+                                <div class="dynamic-inputs mt-3" id="rentalList"
+                                    style="display: none; background: transparent; border: none; padding: 0;">
+                                    <p style="margin-bottom: 20px; color: #374151; font-size: 14px;">
+                                        Enter rental income and expenses below or upload your own P&L below. If you need
+                                        more space, please upload additional information below.
+                                    </p>
+
+                                    <div
+                                        style="overflow-x: auto; margin-bottom: 30px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                                        <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                                            <thead>
+                                                <tr>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: left; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px; width: 40%;">
+                                                    </th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px; width: 30%;">
+                                                        Property A</th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px; width: 30%;">
+                                                        Property B</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Address</td>
+                                                    <td style="padding: 8px;"><input type="text"
+                                                            name="rentPropA_Address"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="text"
+                                                            name="rentPropB_Address"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Number of Fair Rental Days</td>
+                                                    <td style="padding: 8px;"><input type="number" name="rentPropA_Days"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number" name="rentPropB_Days"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Rental Income</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Income"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Income"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <!-- Expenses -->
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Cleaning</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Cleaning"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Cleaning"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Insurance</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Insurance"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Insurance"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Property Taxes</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Taxes"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Taxes"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Mortgage Interest</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Interest"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Interest"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Repairs</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Repairs"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Repairs"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Supplies</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Supplies"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Supplies"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Other (Enter description AND amount in next cell):</td>
+                                                    <td style="padding: 8px;"><input type="text" name="rentPropA_Other1"
+                                                            placeholder="Desc & Amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="text" name="rentPropB_Other1"
+                                                            placeholder="Desc & Amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Other (Enter description AND amount in next cell):</td>
+                                                    <td style="padding: 8px;"><input type="text" name="rentPropA_Other2"
+                                                            placeholder="Desc & Amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="text" name="rentPropB_Other2"
+                                                            placeholder="Desc & Amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        # of miles driven (for rental purposes)</td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropA_Miles"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number"
+                                                            name="rentPropB_Miles"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <label
+                                        style="display: block; margin-bottom: 10px; font-weight: 600; font-size: 14px; color: #374151;">Upload
+                                        additional information here:</label>
+                                    <div class="upload-area-dashed" id="rentalUploadArea"
+                                        style="border: 2px dashed #93c5fd; background: #f0f9ff; padding: 40px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s;">
+                                        <div class="upload-content">
+                                            <i class="fas fa-cloud-upload-alt"
+                                                style="font-size: 32px; color: #3b82f6; margin-bottom: 15px;"></i>
+                                            <h4
+                                                style="font-size: 16px; font-weight: 700; color: #1e3a8a; margin-bottom: 5px;">
+                                                Browse Files</h4>
+                                            <p style="font-size: 13px; color: #64748b;">Drag and drop files here</p>
+                                        </div>
+                                        <input type="file" id="rentalUploadInput" multiple style="display: none;">
+                                    </div>
+                                    <div id="rentalFileList" class="file-list" style="margin-top: 15px;"></div>
+                                </div>
+                            </div>
+
+                            <!-- IRA Contributions -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Individual Retirement Account (IRA) Contributions</h3>
+                                <p class="section-subtitle">(not through employer)</p>
+                                <p class="section-text">IRA Retirement Contributions (Provide documentation showing
+                                    amounts
+                                    where applicable to all that apply): Reminder that you can only contribute if you
+                                    have
+                                    received taxable compensation, such as wages, salary, tips, professional fees or
+                                    bonuses.
+                                    <span class="required">*</span>
+                                </p>
+
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="iraContrib"
+                                            value="traditional">
+                                        Did you contribute to a traditional IRA? If so, please provide Form 5498 and
+                                        enter
+                                        below.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="iraContrib" value="roth">
+                                        Did you
+                                        contribute to a ROTH IRA? If so, please provide Form 5498 and enter
+                                        below.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="iraContrib"
+                                            value="backdoor"> Did
+                                        you do a backdoor Roth IRA conversion? If so, please provide Form 1099-R and
+                                        Form 5498
+                                        showing related contributions and distributions (and enter below).</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="iraContrib"
+                                            value="want_check">
+                                        Would you like to contribute to one of these accounts before we file your tax
+                                        return?
+                                        Enter type and amount below.</label>
+                                    <label class="checkbox-item"><input type="checkbox" id="iraNotApplicable"
+                                            name="iraContrib" value="na">
+                                        Not
+                                        applicable</label>
+                                </div>
+
+                                <div class="dynamic-inputs mt-3" id="iraInputList">
+                                    <label class="field-label">Type and amount contributed: <span
+                                            class="required">*</span></label>
+                                    <div class="row-inputs">
+                                        <select name="iraType[]">
+                                            <option value="">Please Select</option>
+                                            <option value="traditional">Traditional IRA</option>
+                                            <option value="roth">Roth IRA</option>
+                                        </select>
+                                        <input type="number" name="iraAmount[]" placeholder="0000">
+                                    </div>
+                                    <button type="button" class="btn-add-row">+ Add Row</button>
+                                </div>
+                            </div>
+
+                            <!-- Itemized Deductions -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Itemized Deduction Information</h3>
+                                <p class="section-subtitle">Itemized Deductions (select if "Yes"):</p>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="charitable">
+                                        Did you make any cash charitable contributions? If so, please provide the
+                                        donation
+                                        receipts and see below.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="major_purchase">
+                                        Did you make any major purchases during the year (cars,
+                                        boats, etc.)? If so, please provide proof of sales tax paid.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="healthcare">
+                                        Did you have out of pocket health care expenses? If so, fill out information
+                                        below.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="mortgage"> Did
+                                        you pay mortgage interest (Form 1098)? Note: If you moved, refinanced, switched
+                                        providers, or took out a home equity line of credit, you will have more than one
+                                        1098.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="home_equity">
+                                        Did you take out a home equity loan this year?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="deductions"
+                                            value="property_tax">
+                                        Did you pay real estate property taxes? If so, please provide tax statement or
+                                        Form 1098
+                                        if taxes are escrowed.</label>
+                                </div>
+                            </div>
+
+                            <!-- Health Care -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Health Care Information</h3>
+                                <p class="section-subtitle">Health Care Information (select if "Yes"):</p>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="healthcare"
+                                            value="insurance"> Did
+                                        you have healthcare insurance for your family for the entire year?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="healthcare" value="1095a">
+                                        Did you
+                                        receive IRS Form 1095-A (Health Insurance Marketplace Statement)? If so, please
+                                        provide
+                                        Form 1095-A.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="healthcare"
+                                            value="hsa_contrib">
+                                        Did you make contributions to a Health savings account (HSA)? If so, please
+                                        provide Form
+                                        5498-SA.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="healthcare"
+                                            value="hsa_distrib">
+                                        Did you make distributions from an HSA? If so, please provide Form
+                                        1099-SA.</label>
+                                </div>
+                            </div>
+
+                            <!-- Education -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Education</h3>
+                                <div class="form-question">
+                                    <label>Did you incur education expenses in 2025?</label>
+                                    <div class="radio-group">
+                                        <label class="radio-option"><input type="radio" name="educationExpenses"
+                                                value="yes">
+                                            Yes</label>
+                                        <label class="radio-option"><input type="radio" name="educationExpenses"
+                                                value="no">
+                                            No</label>
+                                    </div>
+                                </div>
+
+                                <div id="educationDetails" style="display: none; margin-top: 20px;">
+                                    <p class="section-subtitle">Education Information (select if "Yes"):</p>
+                                    <div class="checkbox-list">
+                                        <label class="checkbox-item"><input type="checkbox" name="eduInfo"
+                                                value="esa_dist"> Did you or your dependents receive a distribution from
+                                            an Education Savings Account or a Qualified Tuition Program? If so, please
+                                            provide Form 1099-Q.</label>
+                                        <label class="checkbox-item"><input type="checkbox" name="eduInfo"
+                                                value="post_sec"> Did you, your spouse, or your dependents attend a
+                                            post-secondary school during the year, or plan to attend one in the coming
+                                            year? Please provide Form 1098-T.</label>
+                                        <label class="checkbox-item"><input type="checkbox" name="eduInfo"
+                                                value="student_loan"> Did you pay any student loan interest this year?
+                                            If so, please provide Form 1098-E.</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Foreign Financials -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Foreign Financials</h3>
+                                <p class="section-subtitle">Foreign Financials (select if "Yes"):</p>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="foreign" value="income">
+                                        Did you
+                                        have any foreign income or pay any foreign taxes?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="foreign" value="account">
+                                        Did/do
+                                        you have a financial interest in or signature authority over a financial
+                                        account,
+                                        foreign financial assets or hold interest in an entity located in a foreign
+                                        country?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="foreign" value="bank"> Did
+                                        you
+                                        have a foreign bank account, trust, or business?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="foreign" value="gt10k">
+                                        Did you
+                                        have more than $10,000 held in a foreign bank account any time during
+                                        2023?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="foreign" value="gt50k"> Do
+                                        you own
+                                        more than $50,000 in foreign financial assets?</label>
+                                </div>
+                            </div>
+
+                            <!-- Miscellaneous -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Miscellaneous Information</h3>
+                                <p class="section-subtitle">Miscellaneous Information (select if "Yes"):</p>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="start_biz">
+                                        Did you
+                                        start a business or farm, purchase rental or royalty property, or acquire an
+                                        interest in
+                                        a partnership, S Corporation or trust?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="gift"> Did
+                                        you give a
+                                        gift of more than $16,000 to anyone?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="energy"> Did
+                                        you make
+                                        energy efficient improvements to your main home this year? If so, please provide
+                                        receipts (e.g., solar panels, solar water heater).</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="ev"> Did you
+                                        purchase
+                                        a qualified plug-in electric drive vehicle this year?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="campaign"> Do
+                                        you
+                                        want to designate $3 to the Presidential Election Campaign Fund?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="pin"> Did you
+                                        receive
+                                        an Identity Protection PIN from the IRS? If yes, attach IRS letter.</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="crypto"> Did
+                                        you sell
+                                        or exchange virtual currencies (including from an airdrop or a hard fork, or
+                                        used
+                                        virtual currencies to pay for goods or services?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="loan"> Did
+                                        you lend
+                                        money with the understanding of repayment and this year it became totally
+                                        uncollectable?</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="misc" value="retire"> Did
+                                        you
+                                        retire or change jobs this year?</label>
+                                </div>
+                            </div>
+
+                            <!-- Estimated Taxes -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Estimated Taxes</h3>
+                                <div class="form-question">
+                                    <label>Did you make quarterly estimated tax payments for the 2025 tax year? <span
+                                            class="required">*</span></label>
+                                    <div class="radio-group">
+                                        <label class="radio-option"><input type="radio" name="estTaxes" value="yes">
+                                            Yes</label>
+                                        <label class="radio-option"><input type="radio" name="estTaxes" value="no">
+                                            No</label>
+                                    </div>
+                                </div>
+                                <div id="estimatedTaxDetails" style="display: none; margin-top: 20px;">
+                                    <label class="field-label" style="margin-bottom: 15px; display: block;">Record of
+                                        Estimated Tax Payments Made: <span class="required">*</span></label>
+
+                                    <div
+                                        style="overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                                        <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="padding: 12px 15px; width: 25%; background: #e2e8f0;">
+                                                    </th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px;">
+                                                        IRS Amount Paid</th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px;">
+                                                        IRS Date Paid</th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px;">
+                                                        State Amount Paid</th>
+                                                    <th
+                                                        style="padding: 12px 15px; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 13px;">
+                                                        State Date Paid</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Q1 Payment (Due 04/15/2024)</td>
+                                                    <td style="padding: 8px;"><input type="number" name="q1_irs_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q1_irs_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number" name="q1_state_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q1_state_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Q2 Payment (Due 06/15/2024)</td>
+                                                    <td style="padding: 8px;"><input type="number" name="q2_irs_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q2_irs_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number" name="q2_state_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q2_state_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Q3 Payment (Due 09/15/2024)</td>
+                                                    <td style="padding: 8px;"><input type="number" name="q3_irs_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q3_irs_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number" name="q3_state_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q3_state_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td
+                                                        style="padding: 10px 15px; font-size: 13px; color: #334155; background: #f8fafc; font-weight: 500;">
+                                                        Q4 Payment (Due 01/15/2025)</td>
+                                                    <td style="padding: 8px;"><input type="number" name="q4_irs_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q4_irs_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="number" name="q4_state_amt"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                    <td style="padding: 8px;"><input type="date" name="q4_state_date"
+                                                            style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload -->
+                            <div class="form-section-card">
+                                <label>Upload any documents or IRS forms mentioned above, if required:</label>
+                                <div class="upload-area-dashed" id="organizerUploadArea">
+                                    <div class="upload-content">
+                                        <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                                        <h4>Browse Files</h4>
+                                        <p>Drag and drop files here</p>
+                                    </div>
+                                    <input type="file" id="organizerUploadInput" hidden multiple>
+                                </div>
+                                <div id="organizerFileList" class="file-list-preview"></div>
+                            </div>
+
+                            <!-- Comments -->
+                            <div class="form-section-card">
+                                <label class="field-label">Additional comments</label>
+                                <textarea name="comments" rows="4" placeholder="Type here..."></textarea>
+                            </div>
+
+                            <!-- Acknowledgements -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Acknowledgements <span class="required">*</span></h3>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item"><input type="checkbox" required> You agree to provide
+                                        us all
+                                        income and deductible expense information. If you receive additional information
+                                        after
+                                        we begin working on your return, you will contact us immediately to ensure your
+                                        completed tax returns contain all relevant information.</label>
+                                    <label class="checkbox-item"><input type="checkbox" required> You affirm that all
+                                        expenses
+                                        or other deduction amounts are accurate and that you have all required
+                                        supporting
+                                        written records. In some cases, we will ask to review your
+                                        documentation.</label>
+                                    <label class="checkbox-item"><input type="checkbox" required> You affirm that you
+                                        are able
+                                        to provide written records of all items included on your return if audited by
+                                        either the
+                                        IRS or state tax authority. We can provide guidance concerning what evidence is
+                                        acceptable.</label>
+                                    <label class="checkbox-item"><input type="checkbox" required> You affirm that you
+                                        will
+                                        review the return carefully before signing to make sure the information is
+                                        correct.</label>
+                                    <label class="checkbox-item"><input type="checkbox" required> You acknowledge that
+                                        PomerKinney's fees must be paid before preparation of your tax return will
+                                        begin.</label>
+                                    <label class="checkbox-item"><input type="checkbox" required> You acknowledge that
+                                        you have
+                                        read, understand, and accept your obligations and responsibilities.</label>
+                                </div>
+                            </div>
+
+                            <!-- Acknowledgement & Signature -->
+                            <div class="form-section-card">
+                                <h3 class="section-title">Acknowledgement & Signature</h3>
+                                <p class="disclaimer-text">To the best of my knowledge the information enclosed in this
+                                    client
+                                    tax organizer is correct and includes all income, deductions, and other information
+                                    necessary for the preparation of this year's income tax returns for which I have
+                                    adequate
+                                    records to substantiate in the event of an audit. I allow PomerKinney PC to capture
+                                    my
+                                    sensitive data including but not limited to IDs, Social Security Number (SSN), tax
+                                    forms,
+                                    and other information.</p>
+
+                                <div class="row-inputs mt-4">
+                                    <div class="signature-block" style="flex: 1;">
+                                        <label class="field-label">Date Signed <span class="required">*</span></label>
+                                        <input type="date" name="dateSigned" required
+                                            style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <p style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Date</p>
+                                    </div>
+                                    <div class="signature-block" style="flex: 2;">
+                                        <label class="field-label">Taxpayer Signature <span
+                                                class="required">*</span></label>
+                                        <div class="signature-pad-container"
+                                            style="position: relative; height: 100px; border: 1px solid #d1d5db; border-radius: 6px; background: #fafafa;">
+                                            <canvas id="taxpayerSignatureCanvas" width="500" height="100"
+                                                style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                                            <div class="sign-text"
+                                                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #cbd5e1; font-size: 24px; pointer-events: none; font-family: cursive;">
+                                                Sign Here</div>
+                                            <button type="button" class="clear-sig-btn"
+                                                data-target="taxpayerSignatureCanvas"
+                                                style="position: absolute; bottom: 5px; right: 5px; font-size: 10px; padding: 2px 5px; border: 1px solid #cbd5e1; background: white; border-radius: 3px; cursor: pointer;">Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row-inputs mt-4">
+                                    <div class="signature-block" style="flex: 1;">
+                                        <label class="field-label">Date Signed</label>
+                                        <input type="date" name="dateSignedSpouse"
+                                            style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <p style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Date</p>
+                                    </div>
+                                    <div class="signature-block" style="flex: 2;">
+                                        <label class="field-label">Spouse Signature</label>
+                                        <div class="signature-pad-container"
+                                            style="position: relative; height: 100px; border: 1px solid #d1d5db; border-radius: 6px; background: #fafafa;">
+                                            <canvas id="spouseSignatureCanvas" width="500" height="100"
+                                                style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                                            <div class="sign-text"
+                                                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #cbd5e1; font-size: 24px; pointer-events: none; font-family: cursive;">
+                                                Sign Here</div>
+                                            <button type="button" class="clear-sig-btn"
+                                                data-target="spouseSignatureCanvas"
+                                                style="position: absolute; bottom: 5px; right: 5px; font-size: 10px; padding: 2px 5px; border: 1px solid #cbd5e1; background: white; border-radius: 3px; cursor: pointer;">Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions" style="display: flex; gap: 15px; margin-top: 20px;">
+                                <button type="button" class="btn-preview-organizer" id="btnPreviewOrganizer"
+                                    style="background: white; color: #1e3a8a; border: 1px solid #1e3a8a; padding: 12px 24px; border-radius: 6px; font-weight: 600; cursor: pointer; flex: 1; transition: all 0.2s;">Preview</button>
+                                <button type="submit" class="btn-submit-organizer" style="flex: 2;">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Preview Modal -->
+                    <div id="previewModal" class="modal-overlay"
+                        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; justify-content: center; align-items: center;">
+                        <div class="modal-content"
+                            style="background: white; width: 90%; max-width: 800px; max-height: 90vh; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                            <div class="modal-header"
+                                style="padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                                <h2 style="margin: 0; color: #1e3a8a; font-size: 20px;">Tax Organizer Preview</h2>
+                                <button id="btnClosePreview"
+                                    style="background: none; border: none; font-size: 24px; color: #64748b; cursor: pointer;">&times;</button>
+                            </div>
+                            <div class="modal-body" id="previewContent"
+                                style="padding: 30px; overflow-y: auto; font-family: inherit;">
+                                <!-- Dynamic Content will be injected here -->
+                            </div>
+                            <div class="modal-footer"
+                                style="padding: 20px; border-top: 1px solid #e2e8f0; text-align: right; background: #f8fafc;">
+                                <button id="btnClosePreviewFooter"
+                                    style="padding: 10px 20px; background: #64748b; color: white; border: none; border-radius: 6px; cursor: pointer;">Close</button>
+                                <button id="btnConfirmSubmit"
+                                    style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; margin-left: 10px;">Confirm
+                                    & Submit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Meeting Side Panel -->
+                    <aside class="calendar-side-panel" id="calendarSidePanel">
+                        <div class="calendar-panel-content">
+                            <div class="modal-header">
+                                <h2>Schedule Meeting</h2>
+                                <button class="btn-close-modal" id="btnCloseModal">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <button class="calendar-nav" id="prevMonthSide"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                    <h3 id="currentMonthSide">December 2025</h3>
+                                    <button class="calendar-nav" id="nextMonthSide"><i
+                                            class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="calendar-grid">
+                                    <div class="calendar-day-header">Sun</div>
+                                    <div class="calendar-day-header">Mon</div>
+                                    <div class="calendar-day-header">Tue</div>
+                                    <div class="calendar-day-header">Wed</div>
+                                    <div class="calendar-day-header">Thu</div>
+                                    <div class="calendar-day-header">Fri</div>
+                                    <div class="calendar-day-header">Sat</div>
+                                    <div id="calendarDaysSide" class="calendar-days-grid"></div>
+                                </div>
+                            </div>
+                            <div class="time-slots-container">
+                                <h3>Available Time Slots</h3>
+                                <div class="timezone-selector">
+                                    <label for="timezoneSide">Time Zone:</label>
+                                    <select id="timezoneSide">
+                                        <option value="EST">EST (Eastern)</option>
+                                        <option value="CST">CST (Central)</option>
+                                        <option value="MST">MST (Mountain)</option>
+                                        <option value="PST">PST (Pacific)</option>
+                                    </select>
+                                </div>
+                                <div id="timeSlotsSide" class="time-slots">
+                                    <p class="select-date-msg">Please select a date to view available time slots</p>
+                                </div>
+                            </div>
+                            <div class="calendar-footer">
+                                <button class="btn-confirm-meeting" disabled>Confirm Meeting</button>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+        </div>
+
+        <!-- Profile Edit Modal -->
+        <div class="modal-overlay" id="profileEditModal">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                    <button class="modal-close" id="closeProfileModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <form id="profileEditForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editFirstName">First Name</label>
+                                <input type="text" id="editFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editLastName">Last Name</label>
+                                <input type="text" id="editLastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmail">Email Address</label>
+                            <input type="email" id="editEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editPhone">Phone Number</label>
+                            <input type="tel" id="editPhone" name="phone" placeholder="(XXX) XXX-XXXX">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-cancel" id="cancelProfileEdit">Cancel</button>
+                            <button type="submit" class="btn-save">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div class="modal-overlay" id="changePasswordModal">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2><i class="fas fa-key"></i> Change Password</h2>
+                    <button class="modal-close" id="closePasswordModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <form id="changePasswordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="currentPassword" name="currentPassword" required>
+                                <button type="button" class="password-toggle" data-target="currentPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="forgot-password-link">
+                                <a href="#" id="forgotPasswordLink">Forgot your current password?</a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="newPassword" name="newPassword" required>
+                                <button type="button" class="password-toggle" data-target="newPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-requirements">
+                                <p>Password must contain:</p>
+                                <ul>
+                                    <li id="req-length">At least 8 characters</li>
+                                    <li id="req-uppercase">One uppercase letter</li>
+                                    <li id="req-lowercase">One lowercase letter</li>
+                                    <li id="req-number">One number</li>
+                                    <li id="req-special">One special character</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                <button type="button" class="password-toggle" data-target="confirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-match-indicator" id="passwordMatchIndicator"></div>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-cancel" id="cancelPasswordChange">Cancel</button>
+                            <button type="submit" class="btn-save" id="savePasswordBtn" disabled>
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Modal -->
+        <div class="modal-overlay" id="forgotPasswordModal">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2><i class="fas fa-unlock-alt"></i> Reset Password</h2>
+                    <button class="modal-close" id="closeForgotPasswordModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <!-- Step 1: Choose Reset Method -->
+                    <div class="reset-step active" id="resetStep1">
+                        <div class="step-header">
+                            <h3>How would you like to reset your password?</h3>
+                            <p>Choose a method to verify your identity and reset your password.</p>
+                        </div>
+                        <div class="reset-methods">
+                            <div class="reset-method" data-method="email">
+                                <div class="method-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="method-content">
+                                    <h4>Email Verification</h4>
+                                    <p>We'll send a verification code to your registered email address</p>
+                                    <span class="email-display" id="userEmailDisplay">john.doe@example.com</span>
+                                </div>
+                                <div class="method-radio">
+                                    <input type="radio" name="resetMethod" value="email" id="emailMethod" checked>
+                                    <label for="emailMethod"></label>
+                                </div>
+                            </div>
+                            <div class="reset-method" data-method="security">
+                                <div class="method-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="method-content">
+                                    <h4>Security Questions</h4>
+                                    <p>Answer your security questions to verify your identity</p>
+                                </div>
+                                <div class="method-radio">
+                                    <input type="radio" name="resetMethod" value="security" id="securityMethod">
+                                    <label for="securityMethod"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-cancel" id="cancelForgotPassword">Cancel</button>
+                            <button type="button" class="btn-save" id="proceedResetBtn">
+                                <i class="fas fa-arrow-right"></i> Continue
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Email Verification -->
+                    <div class="reset-step" id="resetStep2Email">
+                        <div class="step-header">
+                            <h3>Email Verification</h3>
+                            <p>We've sent a 6-digit verification code to <strong
+                                    id="emailTarget">john.doe@example.com</strong></p>
+                        </div>
+                        <form id="emailVerificationForm">
+                            <div class="form-group">
+                                <label for="verificationCode">Enter Verification Code</label>
+                                <div class="verification-code-input">
+                                    <input type="text" id="verificationCode" name="verificationCode" maxlength="6"
+                                        placeholder="000000" required>
+                                    <button type="button" class="resend-code" id="resendCodeBtn">
+                                        <i class="fas fa-redo"></i> Resend Code
+                                    </button>
+                                </div>
+                                <div class="code-timer" id="codeTimer">Code expires in: <span
+                                        id="timerDisplay">05:00</span>
+                                </div>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn-cancel" id="backToMethodsBtn">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="submit" class="btn-save" id="verifyCodeBtn">
+                                    <i class="fas fa-check"></i> Verify Code
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 3: Security Questions -->
+                    <div class="reset-step" id="resetStep2Security">
+                        <div class="step-header">
+                            <h3>Security Questions</h3>
+                            <p>Please answer the following security questions to verify your identity.</p>
+                        </div>
+                        <form id="securityQuestionsForm">
+                            <div class="form-group">
+                                <label for="securityAnswer1">What was the name of your first pet?</label>
+                                <input type="text" id="securityAnswer1" name="securityAnswer1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="securityAnswer2">What city were you born in?</label>
+                                <input type="text" id="securityAnswer2" name="securityAnswer2" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="securityAnswer3">What was your mother's maiden name?</label>
+                                <input type="text" id="securityAnswer3" name="securityAnswer3" required>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn-cancel" id="backToMethodsBtn2">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="submit" class="btn-save" id="verifySecurityBtn">
+                                    <i class="fas fa-check"></i> Verify Answers
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 4: Set New Password -->
+                    <div class="reset-step" id="resetStep3">
+                        <div class="step-header">
+                            <h3>Set New Password</h3>
+                            <p>Your identity has been verified. Please create a new password.</p>
+                        </div>
+                        <form id="newPasswordForm">
+                            <div class="form-group">
+                                <label for="resetNewPassword">New Password</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="resetNewPassword" name="newPassword" required>
+                                    <button type="button" class="password-toggle" data-target="resetNewPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-requirements">
+                                    <p>Password must contain:</p>
+                                    <ul>
+                                        <li id="reset-req-length">At least 8 characters</li>
+                                        <li id="reset-req-uppercase">One uppercase letter</li>
+                                        <li id="reset-req-lowercase">One lowercase letter</li>
+                                        <li id="reset-req-number">One number</li>
+                                        <li id="reset-req-special">One special character</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="resetConfirmPassword">Confirm New Password</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="resetConfirmPassword" name="confirmPassword" required>
+                                    <button type="button" class="password-toggle" data-target="resetConfirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-match-indicator" id="resetPasswordMatchIndicator"></div>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="submit" class="btn-save" id="resetPasswordBtn" disabled>
+                                    <i class="fas fa-key"></i> Reset Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Connection Status Indicator -->
+        <div class="connection-status connected" id="connectionStatus">
+            <div class="connection-indicator"></div>
+            <span>Real-time Connected</span>
+        </div>
+
+        <script src="real-time-dashboard.js"></script>
+        <script src="backend-simulation.js"></script>
+        <script src="dashboard-script.js?v=2.3"></script>
+</body>
+
+</html>

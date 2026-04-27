@@ -1,0 +1,119 @@
+/* Mobile Sidebar Toggle & Overlay */
+.mobile-sidebar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 15px;
+    padding: 5px;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 1023px) {
+    .mobile-sidebar-toggle {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px !important; /* Force hide initially */
+        height: 100vh;
+        z-index: 1000;
+        background: #f8fafc;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 280px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        display: block !important; /* Override flexible/stacking behavior */
+        padding-top: 20px;
+    }
+
+    .sidebar.active {
+        left: 0 !important;
+    }
+
+    /* Adjust sidebar internal layout for mobile drawer look */
+    .sidebar-section {
+        display: block !important; /* Stack items vertically */
+    }
+    
+    .sidebar-item {
+        border-radius: 0;
+        margin: 0;
+        padding: 15px 25px;
+        border-left: 4px solid transparent;
+        display: flex;
+        width: 100%;
+    }
+    
+    .sidebar-item.active {
+        border: none;
+        border-left: 4px solid #2563eb;
+        background: #e0f2fe;
+    }
+}
+
+/* Fix for top nav on small screens */
+@media (max-width: 767px) {
+    .top-nav {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 15px;
+        align-items: stretch; /* Ensure children take full width where possible */
+    }
+
+    .nav-left {
+        width: 100%;
+        display: flex;
+        justify-content: space-between; /* Logo and Toggle spread */
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .logo-img {
+        max-height: 40px;
+        width: auto;
+    }
+    
+    .nav-center {
+        width: 100%;
+        order: 2;
+        margin: 0 0 10px 0;
+        display: flex;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        gap: 15px;
+    }
+    
+    .nav-right {
+        width: 100%;
+        order: 3;
+        display: flex;
+        justify-content: space-between; /* Distribute items evenly */
+        gap: 10px;
+    }
+    
+    .dashboard-container {
+        padding-top: 0; 
+    }
+}

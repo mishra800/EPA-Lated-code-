@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Services - EPA - EVOLVE Professional Alliance</title>
+    <meta name="description" content="Professional payroll services to manage employee payments, tax compliance, and payroll reporting efficiently.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        /* Payroll Services Specific Styles */
+        .payroll-hero {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            padding: 100px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .payroll-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .payroll-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: white;
+        }
+        
+        .intro-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .intro-content h2 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .intro-content p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .features-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .payroll-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-box-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .feature-box h3 {
+            font-size: 1.4rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .feature-box p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        
+        .benefits-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .benefits-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .benefits-section .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            background: #f9fafb;
+            padding: 35px 25px;
+            border-radius: 10px;
+            border-left: 4px solid #10b981;
+            transition: all 0.3s;
+        }
+        
+        .benefit-item:hover {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .benefit-item i {
+            font-size: 2.5rem;
+            color: #10b981;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .benefit-item h3 {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .benefit-item p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .how-it-works {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+        
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .step-box {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .step-box p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .compliance-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .compliance-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .compliance-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .compliance-card h3 {
+            font-size: 1.4rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .compliance-card h3 i {
+            color: #10b981;
+            font-size: 1.6rem;
+        }
+        
+        .compliance-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .compliance-card ul li {
+            color: #6b7280;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .compliance-card ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .pricing-section {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .pricing-section h2 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .pricing-section p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-payroll {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-payroll h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .cta-payroll p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #059669;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        @media (max-width: 968px) {
+            h1[style*="font-size: 72px"] {
+                font-size: 48px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            h2[style*="font-size: 42px"],
+            h2[style*="font-size: 36px"] {
+                font-size: 32px !important;
+            }
+            
+            div[style*="grid-template-columns: 1fr 1fr"],
+            div[style*="display: grid"][style*="gap: 60px"] {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+            }
+            
+            section[style*="padding: 80px 0"] {
+                padding: 60px 0 !important;
+            }
+            
+            div[style*="padding: 50px"] {
+                padding: 30px 20px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .payroll-hero {
+                padding: 60px 0 50px !important;
+                min-height: 400px !important;
+            }
+            
+            .payroll-hero h1 {
+                font-size: 2rem !important;
+            }
+            
+            h1[style*="font-size: 72px"] {
+                font-size: 36px !important;
+                line-height: 1.2 !important;
+                letter-spacing: 1px !important;
+            }
+            
+            .payroll-hero p {
+                font-size: 1rem;
+            }
+            
+            h2[style*="font-size: 48px"],
+            h2[style*="font-size: 42px"],
+            h2[style*="font-size: 36px"] {
+                font-size: 28px !important;
+            }
+            
+            .intro-content h2,
+            .features-section h2,
+            .benefits-section h2,
+            .how-it-works h2,
+            .compliance-section h2,
+            .pricing-section h2,
+            .cta-payroll h2 {
+                font-size: 1.8rem;
+            }
+            
+            .payroll-features-grid,
+            .benefits-grid,
+            .steps-grid,
+            .compliance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+            
+            section[style*="padding: 80px 0"],
+            section[style*="padding: 100px 0"] {
+                padding: 50px 0 !important;
+            }
+            
+            div[style*="padding: 50px"] {
+                padding: 25px 15px !important;
+            }
+            
+            button[style*="padding: 15px 35px"] {
+                padding: 12px 25px !important;
+                font-size: 14px !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            h1[style*="font-size: 72px"] {
+                font-size: 28px !important;
+                letter-spacing: 0.5px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            h2[style*="font-size: 42px"],
+            h2[style*="font-size: 36px"] {
+                font-size: 24px !important;
+            }
+            
+            section[style*="padding: 80px 0"],
+            section[style*="padding: 100px 0"] {
+                padding: 40px 0 !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1[style*="font-size: 72px"] {
+                font-size: 24px !important;
+                letter-spacing: 0px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            h2[style*="font-size: 42px"],
+            h2[style*="font-size: 36px"] {
+                font-size: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in</a></div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right"><a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="payroll-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1600&auto=format&fit=crop') center/cover no-repeat; min-height: 500px; display: flex; align-items: center; padding: 100px 0; text-align: left;">
+        <div class="container">
+            <h1 style="font-size: 72px; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; max-width: 700px;">
+                PAYROLL SERVICES WITH EPA - EVOLVE Professional Alliance
+            </h1>
+            <a href="https://cal.com/evolvepa" target="_blank" style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s; text-decoration: none;">
+                Book a Call <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section" style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center;">
+                <!-- Left - Image -->
+                <div>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&auto=format&fit=crop" alt="Office building" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+                </div>
+                <!-- Right - Content -->
+                <div style="background: #f0f4f8; padding: 50px; border-radius: 12px;">
+                    <h2 style="font-size: 36px; font-weight: 700; color: #1a3a52; margin-bottom: 20px;">
+                        <span style="color: #00bcd4;">Payroll Services</span>
+                    </h2>
+                    <p style="color: #6c757d; font-size: 15px; line-height: 1.8; margin-bottom: 15px;">
+                        Managing payroll can be time-consuming and complex, with ever-changing tax laws and compliance requirements. At EPA - EVOLVE Professional Alliance, we take the burden off your shoulders with comprehensive payroll services that ensure your employees are paid accurately and on time, every time.
+                    </p>
+                    <p style="color: #6c757d; font-size: 15px; line-height: 1.8; margin-bottom: 15px;">
+                        Our expert team handles everything from calculating wages and withholdings to filing payroll taxes and generating reports. Whether you have 5 employees or 500, we provide scalable solutions tailored to your business needs.
+                    </p>
+                    <p style="color: #6c757d; font-size: 15px; line-height: 1.8;">
+                        With EPA - EVOLVE Professional Alliance, you can focus on growing your business while we ensure your payroll is processed efficiently, accurately, and in full compliance with all regulations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" style="padding: 80px 0; background: linear-gradient(135deg, #3d5a6b 0%, #4a6b7c 100%);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center;">
+                <!-- Left - Content -->
+                <div style="color: white;">
+                    <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">
+                        W-2 Payroll Services: <span style="color: #00bcd4;">Comptroller Services</span>
+                    </h2>
+                    <p style="font-size: 15px; line-height: 1.8; margin-bottom: 25px; opacity: 0.95;">
+                        Our W-2 payroll services are ideal for businesses that employ full-time or part-time staff. At EPA - EVOLVE Professional Alliance, we provide comptroller services to help manage all aspects of payroll processing, including salary, overtime, deductions, and tax filings. We ensure that your employees receive their W-2 forms accurately and on time, while also handling the necessary payroll taxes and other requirements.
+                    </p>
+                    <p style="font-size: 15px; line-height: 1.8; margin-bottom: 25px; opacity: 0.95;">
+                        Our comptroller services include:
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 18px; height: 18px; background: #00bcd4; border-radius: 3px; flex-shrink: 0;"></div>
+                            <span style="font-size: 14px;">Accurate payroll processing for all employees</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 18px; height: 18px; background: #00bcd4; border-radius: 3px; flex-shrink: 0;"></div>
+                            <span style="font-size: 14px;">Tax filings and payment management</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 18px; height: 18px; background: #00bcd4; border-radius: 3px; flex-shrink: 0;"></div>
+                            <span style="font-size: 14px;">Year-end W-2 preparation and distribution</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 18px; height: 18px; background: #00bcd4; border-radius: 3px; flex-shrink: 0;"></div>
+                            <span style="font-size: 14px;">Compliance with federal, state, and local payroll tax laws</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 14px; line-height: 1.7; opacity: 0.9;">
+                        By choosing EPA - EVOLVE Professional Alliance for your W-2 payroll services, you can rest assured that your business is in full compliance with all regulatory requirements, avoiding penalties and legal complications.
+                    </p>
+                </div>
+                <!-- Right - Image Grid -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="grid-column: 1 / 3; grid-row: 1;">
+                        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&auto=format&fit=crop" alt="W-2 forms" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <div style="grid-column: 1; grid-row: 2;">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&auto=format&fit=crop" alt="Business team" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <div style="grid-column: 2; grid-row: 2;">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop" alt="Professional consultant" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" style="padding: 80px 0; background: linear-gradient(135deg, #a8d8ea 0%, #d4f1f9 100%);">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 48px; font-weight: 700; color: #1a3a52; margin-bottom: 60px;">
+                1099 Contractor Management
+            </h2>
+            
+            <div style="background: white; border-radius: 12px; padding: 60px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 50px; align-items: center;">
+                    
+                    <!-- Left - Image -->
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&auto=format&fit=crop" alt="1099 contractor management" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+                    </div>
+
+                    <!-- Right - Content -->
+                    <div>
+                        <p style="color: #6c757d; font-size: 15px; line-height: 1.8; margin-bottom: 25px;">
+                            Managing independent contractors can be challenging, especially when it comes to tax compliance. EPA - EVOLVE Professional Alliance offers expert 1099 contractor management to help businesses stay organized and compliant. We handle the necessary paperwork, including 1099 forms, ensuring that contractors are paid accurately and receive the required documentation for tax filing.
+                        </p>
+                        
+                        <h3 style="font-size: 18px; font-weight: 700; color: #1a3a52; margin-bottom: 15px;">
+                            Our 1099 management services include:
+                        </h3>
+                        
+                        <ul style="list-style: none; padding: 0; margin: 0 0 25px 0;">
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Accurate tracking of contractor payments
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Timely preparation and distribution of 1099 forms
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Compliance with IRS rules and regulations
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Year-end contractor reporting
+                            </li>
+                        </ul>
+                        
+                        <p style="color: #6c757d; font-size: 14px; line-height: 1.7; margin-bottom: 30px;">
+                            With EPA - EVOLVE Professional Alliance, your 1099 contractors will receive their forms promptly, and your business will remain compliant with tax laws.
+                        </p>
+                        
+                        <a href="https://cal.com/evolvepa" target="_blank" style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+                            Book a Call <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" style="padding: 80px 0; background: linear-gradient(135deg, #a8d8ea 0%, #d4f1f9 100%);">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 48px; font-weight: 700; color: #1a3a52; margin-bottom: 60px;">
+                Payroll Automation
+            </h2>
+            
+            <div style="background: white; border-radius: 12px; padding: 60px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center;">
+                    
+                    <!-- Left - Content -->
+                    <div>
+                        <p style="color: #6c757d; font-size: 15px; line-height: 1.8; margin-bottom: 25px;">
+                            At EPA - EVOLVE Professional Alliance, we leverage the power of payroll automation to make your payroll processes more efficient and less error-prone. Our automated payroll systems eliminate the need for manual data entry and reduce the risk of costly mistakes. With our automation services, payroll is processed quickly, accurately, and on schedule.
+                        </p>
+                        
+                        <h3 style="font-size: 18px; font-weight: 600; color: #1a3a52; margin-bottom: 15px;">
+                            Key Bookkeeping Principles:
+                        </h3>
+                        
+                        <ul style="list-style: none; padding: 0; margin: 0 0 25px 0;">
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Accuracy
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Timeliness
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Compliance
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Clarity
+                            </li>
+                            <li style="color: #6c757d; font-size: 15px; margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #1a3a52; font-weight: 700;">?</span>
+                                Strategic Insights
+                            </li>
+                        </ul>
+                        
+                        <p style="color: #6c757d; font-size: 14px; line-height: 1.7; margin-bottom: 30px;">
+                            By automating your payroll, you can save time, reduce costs, and ensure that your payroll is always in compliance with tax laws and company policies. Let EPA - EVOLVE Professional Alliance streamline your payroll processes with our cutting-edge automation tools.
+                        </p>
+                        
+                        <a href="https://cal.com/evolvepa" target="_blank" style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+                            Book a Call <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Right - Image -->
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&auto=format&fit=crop" alt="Payroll automation" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance-section" style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+                
+                <!-- Left - Content -->
+                <div>
+                    <h2 style="font-size: 42px; font-weight: 700; color: #1a3a52; margin-bottom: 25px; line-height: 1.2;">
+                        Our Proprietary Payroll System
+                    </h2>
+                    <p style="color: #6c757d; font-size: 15px; line-height: 1.8;">
+                        We integrate seamlessly with a variety of payroll software solutions ? Gusto, ADP, QuickBooks Payroll, and Wave Payroll. In addition, we proudly offer our own payroll management system, engineered to streamline processes and deliver advanced features in a clear, friendly interface for complete payroll control.
+                    </p>
+                </div>
+
+                <!-- Right - Partner Logos -->
+                <div>
+                    <h3 style="font-size: 28px; font-weight: 700; color: #00bcd4; margin-bottom: 30px;">
+                        Payroll Partners
+                    </h3>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 25px;">
+                        <div style="padding: 20px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 32px; font-weight: 700; color: #ff6b6b;">gusto</span>
+                        </div>
+                        <div style="padding: 20px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 28px; font-weight: 600; color: #2ca01c;">intuit quickbooks</span>
+                        </div>
+                        <div style="padding: 20px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 32px; font-weight: 700; color: #e60000;">ADP</span>
+                        </div>
+                        <div style="padding: 20px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 28px; font-weight: 600; color: #00a4ff;">wave</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright ? 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

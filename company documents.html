@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Documents, Agreements & Templates | EPA - EVOLVE Professional Alliance</title>
+    <meta name="description" content="Professional business documents, agreements, forms, and templates for your company. Get the legal documents you need to run your business.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        /* Company Documents Specific Styles */
+        .documents-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop') center/cover no-repeat;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            color: white;
+            text-align: left;
+        }
+        
+        .documents-hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            max-width: 900px;
+        }
+        
+        .documents-hero p {
+            font-size: 1.25rem;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+            display: none;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .documents-hero {
+                min-height: 400px;
+                padding: 60px 0;
+            }
+            
+            .documents-hero h1 {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+        }
+        
+        .intro-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .intro-text h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .intro-text h2 .highlight {
+            color: #3b82f6;
+        }
+        
+        .intro-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .intro-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .intro-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .intro-text ul li strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        .intro-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .intro-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .intro-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .intro-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .intro-images .img-large {
+            grid-row: span 2;
+        }
+        
+        @media (max-width: 968px) {
+            .intro-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .documents-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #3d5a6b 0%, #4a6b7c 100%);
+            color: white;
+        }
+        
+        .documents-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .documents-text h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .documents-text p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .documents-text h3 {
+            font-size: 1.1rem;
+            color: white;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .documents-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .documents-text ul li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .documents-text ul li i {
+            color: #3b82f6;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        
+        .documents-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .documents-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .documents-images .img-large {
+            grid-row: span 2;
+        }
+        
+        @media (max-width: 968px) {
+            .documents-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .benefits-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4e9f7 0%, #c8e3f5 100%);
+        }
+        
+        .benefits-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .benefits-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .benefits-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        
+        .benefits-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .benefits-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .benefits-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .benefits-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .benefits-text ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .benefits-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .benefits-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .benefits-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 968px) {
+            .benefits-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+        }
+        
+        .cta-documents {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4e9f7 0%, #c8e3f5 100%);
+        }
+        
+        .cta-documents h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .cta-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cta-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .cta-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        
+        .cta-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .cta-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .cta-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .cta-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .cta-text ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .cta-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .cta-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        @media (max-width: 968px) {
+            .cta-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #ec4899;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .documents-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .documents-hero p {
+                font-size: 1rem;
+            }
+            
+            .intro-content h2,
+            .documents-section h2,
+            .benefits-section h2,
+            .cta-documents h2 {
+                font-size: 1.8rem;
+            }
+            
+            .documents-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in</a></div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right"><a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="documents-hero">
+        <div class="container">
+            <h1>COMPANY<br>DOCUMENTS</h1>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Company Documents <span class="highlight">Overview</span></h2>
+                    <p>Agreements, forms, and internal company documents are essential for establishing clear ownership, decision-making processes, and legal protections within your business. These documents define the rights, responsibilities, and operational structure of your company, ensuring compliance and preventing disputes among stakeholders.</p>
+                    
+                    <h3>Key Types of Internal Company Documents:</h3>
+                    <ul>
+                        <li><strong>Operating Agreements</strong> ? Outline the management structure and financial arrangements of an LLC.</li>
+                        <li><strong>Shareholder Agreements</strong> ? Define ownership rights, responsibilities, and decision-making for corporations.</li>
+                        <li><strong>Corporate Resolutions</strong> ? Document formal decisions made by a company's board of directors or members.</li>
+                        <li><strong>Banking & Business Resolutions</strong> ? Authorize financial transactions and designate signatories for business accounts.</li>
+                    </ul>
+                    
+                    <p>Having properly drafted internal documents is crucial for <strong>legal protection, operational clarity, and business stability</strong>. At <strong>EPA - EVOLVE Professional Alliance</strong>, we help businesses create and file essential agreements and resolutions, ensuring that your company operates smoothly and in compliance with state laws.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="intro-images">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&auto=format&fit=crop" alt="Business documents" class="img-large">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&auto=format&fit=crop" alt="Business meeting">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&auto=format&fit=crop" alt="Team collaboration">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&auto=format&fit=crop" alt="City skyline">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section class="documents-section">
+        <div class="container">
+            <div class="documents-content">
+                <div class="documents-text">
+                    <p>As your business evolves, you may need to update your <strong>operating agreements, bylaws, or shareholder agreements</strong> to reflect changes to ownership, management structure, or business strategy. Keeping these documents current is essential to maintain a <strong>legal entity, compliance, and operational efficiency</strong>.</p>
+                    
+                    <h3>Key Types of Internal Company Documents:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <span>Changes in ownership or partnership structure requiring updated agreements</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Modifications to management structure or decision-making authority</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Adjustments to management roles or decision-making authority</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Operational or compliance issues that require updated resolutions</span></li>
+                    </ul>
+                    
+                    <p>Filing to update internal documents can lead to <strong>legal disputes, financial complications, and compliance issues</strong>. At <strong>EPA - EVOLVE Professional Alliance</strong>, we streamline the process of updating, amending, and filing your company's essential documents, ensuring your business stays organized, protected, and ready for future growth.</p>
+                </div>
+                
+                <div class="documents-images">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&auto=format&fit=crop" alt="Business documents" class="img-large">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&auto=format&fit=crop" alt="Business meeting">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&auto=format&fit=crop" alt="Signing documents">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <h2>Operating Agreements & Shareholder Agreements</h2>
+                    <p>An Operating Agreement is a critical document for LLCs that outlines the rights, responsibilities, and ownership structure of the company. For corporations, a Shareholder Agreement serves a similar function, defining the rights of shareholders and setting the terms of ownership, profit distribution, and management of the company.</p>
+                    
+                    <h3>Key benefits of Operating Agreements and Shareholder Agreements:</h3>
+                    <ul>
+                        <li>Clarify ownership and roles within the business</li>
+                        <li>Set clear expectations and prevent future disputes</li>
+                        <li>Protect personal assets and limit liability</li>
+                        <li>Provide a roadmap for business operations and decision-making</li>
+                    </ul>
+                    
+                    <p>At EPA - EVOLVE Professional Alliance, we assist you in drafting and finalizing these agreements to ensure your company's operations are clear and legally sound.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="benefits-image">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&auto=format&fit=crop" alt="Business professionals in meeting">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-documents">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-image">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&auto=format&fit=crop" alt="Business documents and calculator">
+                </div>
+                
+                <div class="cta-text">
+                    <h2>Banking Resolutions & Corporate Resolutions</h2>
+                    <p>Banking Resolutions and Corporate Resolutions are formal documents that authorize specific individuals to act on behalf of the business. These resolutions are required by banks and other institutions when opening accounts or making financial decisions on behalf of the company. A Corporate Resolution typically covers major decisions like mergers, loans, and significant changes in the company.</p>
+                    
+                    <h3>Key reasons to have Banking Resolutions and Corporate Resolutions:</h3>
+                    <ul>
+                        <li>Grant authority to individuals to open and manage business accounts</li>
+                        <li>Formalize major business decisions and actions taken by the board of shareholders</li>
+                        <li>Ensure compliance with financial and legal institutions</li>
+                        <li>Protect the company from unauthorized decisions or transactions</li>
+                    </ul>
+                    
+                    <p>At EPA - EVOLVE Professional Alliance, we help prepare your Banking Resolutions and Corporate Resolutions accurately and in accordance with your company's needs, ensuring smooth operations and compliance with your policies.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright ? 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

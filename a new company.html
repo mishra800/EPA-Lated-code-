@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File a New Company | EPA - EVOLVE Professional Alliance</title>
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Modal Container */
+        .modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: #2563eb;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: #1d4ed8;
+            transform: rotate(90deg);
+        }
+
+        /* Modal Content */
+        .modal-content {
+            padding: 40px 35px;
+            color: #1f2937;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        /* Radio Options */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .radio-option:hover {
+            background: #f3f4f6;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #2563eb;
+        }
+
+        .radio-option label {
+            font-size: 1rem;
+            color: #4b5563;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Loading State */
+        .submit-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .submit-btn.loading::after {
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-left: 10px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modal-container {
+                width: 95%;
+                max-width: none;
+                margin: 20px;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <!-- Modal Container -->
+        <div class="modal-container">
+            <!-- Close Button -->
+            <button class="close-btn" id="closeBtn" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Modal Content -->
+            <div class="modal-content">
+                <h2 class="modal-title">File a New Company</h2>
+
+                <form id="companyForm">
+                    <!-- US Citizen Question -->
+                    <div class="form-group">
+                        <label class="form-label">Are you US Citizen?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="citizenYes" name="citizen" value="yes" checked>
+                                <label for="citizenYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="citizenNo" name="citizen" value="no">
+                                <label for="citizenNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Type Question -->
+                    <div class="form-group">
+                        <label class="form-label">What type of company would you like to file?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="llc" name="companyType" value="llc" checked>
+                                <label for="llc">Limited Liability Company (LLC)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="corporation" name="companyType" value="corporation">
+                                <label for="corporation">Corporations</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="partnership" name="companyType" value="partnership">
+                                <label for="partnership">Partnerships</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="soleProprietorship" name="companyType" value="soleProprietorship">
+                                <label for="soleProprietorship">Sole Proprietorships</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Submit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeBtn');
+        const companyForm = document.getElementById('companyForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Close modal function
+        function closeModal() {
+            modalOverlay.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => {
+                window.history.back();
+            }, 300);
+        }
+
+        // Close button click
+        closeBtn.addEventListener('click', closeModal);
+
+        // Close on overlay click (outside modal)
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        companyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const citizen = document.querySelector('input[name="citizen"]:checked').value;
+            const companyType = document.querySelector('input[name="companyType"]:checked').value;
+
+            // Add loading state
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Processing';
+
+            // Simulate form processing
+            setTimeout(() => {
+                // Redirect based on company type
+                let redirectUrl = '';
+                switch(companyType) {
+                    case 'llc':
+                        redirectUrl = 'llc.html';
+                        break;
+                    case 'corporation':
+                        redirectUrl = 'corporation.html';
+                        break;
+                    case 'partnership':
+                        redirectUrl = 'partners.html';
+                        break;
+                    case 'soleProprietorship':
+                        redirectUrl = 'Sole Proprietorships.html';
+                        break;
+                    default:
+                        redirectUrl = 'new-formulation.html';
+                }
+
+                // Add citizen parameter if not US citizen
+                if (citizen === 'no') {
+                    redirectUrl += '?international=true';
+                }
+
+                // Redirect to appropriate page
+                window.location.href = redirectUrl;
+            }, 1000);
+        });
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from {
+                    opacity: 1;
+                }
+                to {
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

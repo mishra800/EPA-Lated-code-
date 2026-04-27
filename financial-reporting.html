@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reporting Services - EPA - EVOLVE Professional Alliance</title>
+    <meta name="description" content="Professional financial reporting services to help you understand your business performance and make informed decisions.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        /* Financial Reporting Specific Styles */
+        .financial-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 100px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .financial-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .financial-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: white;
+        }
+        
+        .intro-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .intro-content h2 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .intro-content p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .services-grid-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .services-grid-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .reporting-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .service-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-box-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .service-box h3 {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .service-box p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        
+        .benefits-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .benefits-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: #f9fafb;
+            padding: 35px 25px;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s;
+        }
+        
+        .benefit-card:hover {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .benefit-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .process-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+        }
+        
+        .process-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .process-step p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .reports-showcase {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .reports-showcase h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .reports-showcase .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .reports-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .report-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-item h3 {
+            font-size: 1.4rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .report-item h3 i {
+            color: #3b82f6;
+            font-size: 1.5rem;
+        }
+        
+        .report-item p {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+        
+        .cta-financial {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .cta-financial h2 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .cta-financial p {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 968px) {
+            .financial-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .financial-hero p {
+                font-size: 1.1rem;
+            }
+            
+            /* Make all two-column grids single column on tablets and mobile */
+            .intro-section > .container > div[style*="grid-template-columns: 1fr 1fr"],
+            .services-grid-section > .container > div[style*="grid-template-columns: 1fr 1fr"],
+            .process-section > .container > div[style*="grid-template-columns: 1fr 1fr"],
+            .reports-showcase > .container > div[style*="grid-template-columns"],
+            .benefits-section > .container > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+            }
+            
+            /* Adjust nested grids */
+            div[style*="grid-template-columns: 1fr 1fr"][style*="gap: 15px"] {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .intro-content h2,
+            .services-grid-section h2,
+            .benefits-section h2,
+            .process-section h2,
+            .reports-showcase h2,
+            .cta-financial h2 {
+                font-size: 2rem;
+            }
+            
+            .reporting-services-grid,
+            .benefits-grid,
+            .process-steps,
+            .reports-list {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Adjust inline font sizes for tablets */
+            h1[style*="font-size: 72px"],
+            div[style*="font-size: 72px"] {
+                font-size: 48px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            div[style*="font-size: 48px"] {
+                font-size: 36px !important;
+            }
+            
+            h3[style*="font-size: 32px"],
+            div[style*="font-size: 32px"] {
+                font-size: 28px !important;
+            }
+            
+            div[style*="font-size: 42px"] {
+                font-size: 32px !important;
+            }
+            
+            /* Improve image display on tablets */
+            .intro-section img,
+            .services-grid-section img,
+            .benefits-section img,
+            .process-section img {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 200px !important;
+                object-fit: cover !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .financial-hero {
+                padding: 60px 0 50px;
+            }
+            
+            .financial-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .financial-hero p {
+                font-size: 1rem;
+            }
+            
+            .intro-content h2,
+            .services-grid-section h2,
+            .benefits-section h2,
+            .process-section h2,
+            .reports-showcase h2,
+            .cta-financial h2 {
+                font-size: 1.8rem;
+            }
+            
+            /* Adjust font sizes for mobile */
+            h1[style*="font-size: 72px"],
+            div[style*="font-size: 72px"] {
+                font-size: 36px !important;
+                line-height: 1.2 !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            div[style*="font-size: 48px"] {
+                font-size: 28px !important;
+                line-height: 1.3 !important;
+            }
+            
+            h3[style*="font-size: 32px"],
+            div[style*="font-size: 32px"] {
+                font-size: 22px !important;
+            }
+            
+            div[style*="font-size: 42px"] {
+                font-size: 26px !important;
+            }
+            
+            div[style*="font-size: 24px"] {
+                font-size: 18px !important;
+            }
+            
+            /* Adjust padding for sections */
+            section[style*="padding: 80px 0"] {
+                padding: 50px 0 !important;
+            }
+            
+            div[style*="padding: 60px"] {
+                padding: 30px 20px !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .financial-hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .intro-content h2,
+            .services-grid-section h2,
+            .benefits-section h2,
+            .process-section h2,
+            .reports-showcase h2,
+            .cta-financial h2 {
+                font-size: 1.5rem;
+            }
+            
+            /* Further reduce font sizes for small mobile */
+            h1[style*="font-size: 72px"],
+            div[style*="font-size: 72px"] {
+                font-size: 28px !important;
+                line-height: 1.2 !important;
+                letter-spacing: 1px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            div[style*="font-size: 48px"] {
+                font-size: 24px !important;
+                line-height: 1.3 !important;
+            }
+            
+            h3[style*="font-size: 32px"],
+            div[style*="font-size: 32px"] {
+                font-size: 20px !important;
+            }
+            
+            div[style*="font-size: 42px"] {
+                font-size: 22px !important;
+            }
+            
+            div[style*="font-size: 24px"] {
+                font-size: 16px !important;
+            }
+            
+            /* Adjust padding for mobile */
+            .intro-section,
+            .services-grid-section,
+            .benefits-section,
+            .process-section,
+            .reports-showcase,
+            .cta-financial {
+                padding: 40px 0 !important;
+            }
+            
+            section[style*="padding: 80px 0"] {
+                padding: 40px 0 !important;
+            }
+            
+            div[style*="padding: 60px 50px"] {
+                padding: 25px 20px !important;
+            }
+            
+            div[style*="padding: 30px"] {
+                padding: 20px !important;
+            }
+            
+            /* Adjust button sizes */
+            button[style*="padding: 15px 35px"] {
+                padding: 12px 25px !important;
+                font-size: 14px !important;
+            }
+            
+            /* Fix image grids on mobile */
+            .intro-section img,
+            .services-grid-section img,
+            .benefits-section img,
+            .process-section img,
+            .reports-showcase img {
+                height: auto !important;
+                min-height: 150px !important;
+            }
+            
+            /* Make image grids single column on mobile */
+            div[style*="display: grid"][style*="grid-template-columns: 1fr 1fr"][style*="gap: 15px"] {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            
+            div[style*="display: grid"][style*="grid-template-columns: 1fr 1fr"][style*="gap: 15px"] > div {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Extra small mobile devices */
+            h1[style*="font-size: 72px"],
+            div[style*="font-size: 72px"] {
+                font-size: 24px !important;
+                line-height: 1.2 !important;
+                letter-spacing: 0.5px !important;
+            }
+            
+            h2[style*="font-size: 48px"],
+            div[style*="font-size: 48px"] {
+                font-size: 20px !important;
+            }
+            
+            h3[style*="font-size: 32px"],
+            div[style*="font-size: 32px"] {
+                font-size: 18px !important;
+            }
+            
+            div[style*="font-size: 42px"] {
+                font-size: 20px !important;
+            }
+            
+            /* Ensure images are properly sized on very small screens */
+            .intro-section img,
+            .services-grid-section img,
+            .benefits-section img,
+            .process-section img,
+            .reports-showcase img {
+                height: auto !important;
+                min-height: 180px !important;
+                max-height: 250px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in</a></div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right"><a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="financial-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1600&auto=format&fit=crop') center/cover no-repeat; min-height: 500px; display: flex; align-items: center; padding: 100px 0; text-align: left;">
+        <div class="container">
+            <h1 style="font-size: 72px; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; max-width: 800px;">
+                FINANCIAL REPORTING WITH EPA - EVOLVE Professional Alliance
+            </h1>
+            <button style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s;">
+                Book a Call ?
+            </button>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section" style="padding: 80px 0; background: #f8f9fa;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+                
+                <!-- Left Column - Content -->
+                <div>
+                    <h2 style="font-size: 48px; font-weight: 700; color: #1a3a52; line-height: 1.2; margin-bottom: 30px;">
+                        Gain Clarity with Expert <span style="color: #00bcd4;">Financial Reporting</span>
+                    </h2>
+                    <p style="color: #6c757d; font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
+                        At EPA - EVOLVE Professional Alliance, we provide comprehensive financial reporting services that empower businesses with the insights they need to make informed decisions. Our accurate, timely, and detailed financial reports are tailored to suit your unique business needs, helping you manage and analyze your financial health with ease.
+                    </p>
+                    <p style="color: #6c757d; font-size: 16px; line-height: 1.8; margin-bottom: 30px;">
+                        Whether you're a small business or a larger enterprise, our team of experts ensures you have a clear understanding of your financial situation, enabling strategic growth and success.
+                    </p>
+                    <button style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s;">
+                        Book a Call ?
+                    </button>
+                </div>
+
+                <!-- Right Column - Image Grid -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="grid-column: 1; grid-row: 1;">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop" alt="Professional consultant" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <div style="grid-column: 2; grid-row: 1;">
+                        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&auto=format&fit=crop" alt="Financial documents" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <div style="grid-column: 1; grid-row: 2;">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&auto=format&fit=crop" alt="Financial analysis" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <div style="grid-column: 2; grid-row: 2;">
+                        <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=400&auto=format&fit=crop" alt="Business professional" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section class="services-grid-section" style="padding: 80px 0; background: linear-gradient(135deg, #3d5a6b 0%, #4a6b7c 100%);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+                
+                <!-- Left Column - Content -->
+                <div style="color: white;">
+                    <h2 style="font-size: 48px; font-weight: 700; line-height: 1.2; margin-bottom: 30px;">
+                        Other Types of <span style="color: #00bcd4;">Reports</span>
+                    </h2>
+                    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 25px; opacity: 0.95;">
+                        In addition to standard financial statements, EPA - EVOLVE Professional Alliance offers a wide range of specialized reports designed to meet your business needs. Whether it's preparing for tax season, analyzing profit margins, or tracking financial performance against your goals, we offer custom-tailored reports that offer clarity and insight.
+                    </p>
+                    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 35px; opacity: 0.95;">
+                        Our team works closely with you to provide essential financial reports, including:
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #00bcd4; border-radius: 3px;"></div>
+                            <span style="font-size: 15px;">Profit & Loss Statement</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #00bcd4; border-radius: 3px;"></div>
+                            <span style="font-size: 15px;">Balance Sheets</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #00bcd4; border-radius: 3px;"></div>
+                            <span style="font-size: 15px;">Tax Compliance Report</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #00bcd4; border-radius: 3px;"></div>
+                            <span style="font-size: 15px;">Budget vs Actual Analysis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Team Image -->
+                <div>
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&auto=format&fit=crop" alt="Professional team" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div style="background: #f0f4f8; border-radius: 12px; padding: 60px; margin-bottom: 60px;">
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: center;">
+                    <!-- Left - Image -->
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&auto=format&fit=crop" alt="Cashflow analysis" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+                    </div>
+                    <!-- Right - Content -->
+                    <div>
+                        <h2 style="font-size: 42px; font-weight: 700; color: #1a3a52; margin-bottom: 25px;">
+                            Cashflow <span style="color: #00bcd4;">Analysis</span>
+                        </h2>
+                        <p style="color: #6c757d; font-size: 16px; line-height: 1.8; margin-bottom: 30px;">
+                            At EPA - EVOLVE Professional Alliance, we provide comprehensive financial reporting services that empower businesses with the insights they need to make informed decisions. Our accurate, timely, and detailed financial reports are tailored to suit your unique business needs, helping you manage and analyze your financial health with ease. Whether you're a small business or a larger enterprise, our team of experts ensures you have a clear understanding of your financial situation, enabling strategic growth and success.
+                        </p>
+                        <button style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;">
+                            Book a Call ?
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" style="padding: 80px 0; background: #f8f9fa;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px;">
+                <!-- Left Column - Heading and Stats -->
+                <div>
+                    <h2 style="font-size: 48px; font-weight: 700; color: #1a3a52; line-height: 1.2; margin-bottom: 40px;">
+                        Meet Our<br>Professional<br>Consultancy Team
+                    </h2>
+                    <div style="margin-bottom: 30px;">
+                        <div style="font-size: 72px; font-weight: 700; color: #1a3a52; line-height: 1;">100+</div>
+                        <div style="font-size: 24px; color: #00bcd4; font-weight: 600; margin-top: 10px;">Projects</div>
+                    </div>
+                    <p style="color: #6c757d; font-size: 16px; line-height: 1.8;">
+                        A Certified Enrolled Agent with over 10 years of experience in U.S. taxation, including 1040 HNI and business tax, gained from Big 4 and mid-tier accounting firms. Shivakumar leads the firm with deep expertise and strategic insight in complex tax matters.
+                    </p>
+                </div>
+                <!-- Right Column - Team Member Card -->
+                <div>
+                    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <img src="epa.jpeg" alt="Shivakumar Nenavath, EA" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div style="padding: 30px; text-align: center;">
+                            <h3 style="font-size: 32px; font-weight: 700; color: #1a3a52; margin-bottom: 8px;">Shivakumar Nenavath, EA</h3>
+                            <p style="color: #6c757d; font-size: 16px; margin: 0;">Founder of Evolve Professional Alliance</p>
+                            <p style="color: #6c757d; font-size: 14px; margin-top: 15px; line-height: 1.6;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Showcase Section -->
+    <section class="reports-showcase" style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 0; align-items: stretch; margin-bottom: 60px;">
+                <!-- Left - Image -->
+                <div>
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&auto=format&fit=crop" alt="Professional consultant" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <!-- Right - Content -->
+                <div style="background: #1a3a52; color: white; padding: 60px 50px; position: relative;">
+                    <div style="position: absolute; bottom: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 0 100px 100px; border-color: transparent transparent #f8f9fa transparent;"></div>
+                    <h2 style="font-size: 48px; font-weight: 700; margin-bottom: 25px; line-height: 1.2;">
+                        Cost <span style="color: #00bcd4;">Segregation Analysis</span>
+                    </h2>
+                    <p style="font-size: 16px; line-height: 1.8; opacity: 0.95;">
+                        EPA - EVOLVE Professional Alliance specializes in cost segregation analysis to accelerate depreciation deductions and reduce tax liabilities. Our experts identify and classify property-related costs, helping businesses leverage tax savings and strategically manage real estate assets for improved financial outcomes.
+                    </p>
+                </div>
+            </div>
+            
+            <p style="color: #6c757d; font-size: 16px; line-height: 1.8; text-align: center; max-width: 900px; margin: 0 auto 30px;">
+                By leveraging cost segregation services with EPA - EVOLVE Professional Alliance, you can unlock accelerated tax savings, improve cash flow, and reinvest in your business, ensuring financial growth and stability.
+            </p>
+            
+            <div style="text-align: center;">
+                <button style="background: #00bcd4; color: white; border: none; padding: 15px 35px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;">
+                    Book a Call ?
+                </button>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright ? 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

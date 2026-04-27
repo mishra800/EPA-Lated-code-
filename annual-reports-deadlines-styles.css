@@ -1,0 +1,282 @@
+/* Annual Reports Deadlines Hero Section */
+.deadlines-hero-new {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.hero-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-text-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-main-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.highlight-entity {
+    color: #3b82f6;
+    font-weight: 800;
+}
+
+.hero-intro-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #1e293b;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hero-detail-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.hero-footer-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.hero-image-content {
+    position: relative;
+}
+
+.hero-image-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+    border: 8px solid #3b82f6;
+}
+
+/* Search Section */
+.search-section {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+.search-section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.search-intro-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #64748b;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 32px;
+}
+
+/* Search Container */
+.search-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.state-search-input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    font-size: 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.state-search-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 20px;
+}
+
+/* States Grid Section */
+.states-grid-section {
+    padding: 40px 0 80px;
+    background: #ffffff;
+}
+
+.states-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.state-card {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.state-card:hover {
+    border-color: #0ea5e9;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.15);
+    transform: translateY(-4px);
+}
+
+.state-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.state-deadline {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.state-deadline strong {
+    color: #0ea5e9;
+    font-weight: 700;
+}
+
+.state-fee {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.state-fee strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.state-card.hidden {
+    display: none;
+}
+
+/* No Results Message */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+    font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .hero-content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-main-title {
+        font-size: 36px;
+    }
+
+    .hero-intro-text {
+        font-size: 15px;
+    }
+
+    .hero-detail-text,
+    .hero-footer-text {
+        font-size: 13px;
+    }
+
+    .search-section-title {
+        font-size: 32px;
+    }
+
+    .states-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .deadlines-hero-new {
+        padding: 60px 0;
+    }
+
+    .hero-main-title {
+        font-size: 32px;
+    }
+
+    .search-section {
+        padding: 50px 0;
+    }
+
+    .search-section-title {
+        font-size: 28px;
+    }
+
+    .search-intro-text {
+        font-size: 15px;
+    }
+
+    .states-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .deadlines-hero-new {
+        padding: 50px 0;
+    }
+
+    .hero-main-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .hero-intro-text {
+        font-size: 14px;
+    }
+
+    .hero-detail-text,
+    .hero-footer-text {
+        font-size: 12px;
+    }
+
+    .search-section {
+        padding: 40px 0;
+    }
+
+    .search-section-title {
+        font-size: 24px;
+    }
+
+    .search-intro-text {
+        font-size: 14px;
+    }
+
+    .states-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .state-card {
+        padding: 20px;
+    }
+}

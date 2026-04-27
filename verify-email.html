@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - EPA EVOLVE Professional Alliance</title>
+    <link rel="stylesheet" href="signin-styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        .verification-status {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .verification-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .verification-icon.success {
+            color: #28a745;
+        }
+        .verification-icon.error {
+            color: #dc3545;
+        }
+        .verification-icon.loading {
+            color: #007bff;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="signin-container">
+        <div class="signin-card">
+            <div class="signin-header">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image">
+                    </a>
+                </div>
+                <h1>Email Verification</h1>
+            </div>
+
+            <div id="verificationStatus" class="verification-status">
+                <div class="verification-icon loading">
+                    <i class="fas fa-spinner"></i>
+                </div>
+                <h2>Verifying your email...</h2>
+                <p>Please wait while we verify your email address.</p>
+            </div>
+
+            <div class="signin-footer">
+                <p><a href="signin.html">Back to Sign In</a></p>
+                <p><a href="register.html">Create New Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="verify-email-script.js"></script>
+</body>
+</html>

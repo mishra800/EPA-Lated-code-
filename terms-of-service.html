@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Filing Express</title>
+    <meta name="description" content="Terms of Service for EPA - EVOLVE Professional Alliance. Read our terms and conditions for using our services.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        .terms-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        .terms-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+        .terms-header h1 {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .terms-header p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+        }
+        .terms-content {
+            background: #fff;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .terms-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899);
+        }
+        .terms-content h2 {
+            font-size: 32px;
+            color: #1e293b;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fef3c7;
+            position: relative;
+            font-weight: 700;
+        }
+        .terms-content h2:first-child {
+            margin-top: 0;
+        }
+        .terms-content h2::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+        }
+        .terms-content h3 {
+            font-size: 24px;
+            color: #334155;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .terms-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        .terms-content ul {
+            margin-left: 30px;
+            margin-bottom: 25px;
+            list-style: none;
+            counter-reset: list-counter;
+        }
+        .terms-content ul li {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #475569;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            counter-increment: list-counter;
+        }
+        .terms-content ul li::before {
+            content: counter(list-counter) '.';
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #92400e;
+            margin-bottom: 40px;
+            padding: 15px 25px;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left: 5px solid #ef4444;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+        }
+        .warning-box h3 {
+            color: #991b1b;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        .warning-box p {
+            margin-bottom: 0;
+            color: #991b1b;
+        }
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid #3b82f6;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+        .info-box h3 {
+            color: #1e40af;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        .info-box p {
+            margin-bottom: 0;
+            color: #1e40af;
+        }
+        .contact-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px solid #10b981;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+        }
+        .contact-box h3 {
+            color: #065f46;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        .contact-box p {
+            color: #047857;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .contact-box a {
+            color: #059669;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-box a:hover {
+            color: #047857;
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .terms-container {
+                padding: 40px 15px;
+            }
+            .terms-header h1 {
+                font-size: 32px;
+            }
+            .terms-header p {
+                font-size: 16px;
+            }
+            .terms-content {
+                padding: 30px 20px;
+            }
+            .terms-content h2 {
+                font-size: 24px;
+                margin-top: 35px;
+            }
+            .terms-content h3 {
+                font-size: 20px;
+            }
+            .terms-content p,
+            .terms-content ul li {
+                font-size: 15px;
+            }
+            .info-box,
+            .warning-box,
+            .contact-box {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .terms-header {
+                padding: 30px 15px;
+            }
+            .terms-header h1 {
+                font-size: 28px;
+            }
+            .terms-content {
+                padding: 25px 15px;
+            }
+            .terms-content h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in</a></div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right"><a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Terms of Service Content -->
+    <div class="terms-container">
+        <div class="terms-header">
+            <h1>Terms of Service</h1>
+            <p>Evolve Professional Alliance LLC ("EvolvePA", "we", "our", "us")</p>
+        </div>
+
+        <div class="terms-content">
+            <p class="last-updated">Last Updated: 14 November 2025</p>
+            
+            <p>By visiting our website or using any of our tax, filing, business registration, or document-preparation services, you agree to the terms outlined below. If you do not agree, please discontinue use of the website and services.</p>
+
+            <h2>1. Use of Our Services</h2>
+            <p>By submitting any EIN, ITIN, or tax-related application or form through EvolvePA, you represent and warrant that:</p>
+            <ul>
+                <li>All information you provide is accurate, complete, and truthful.</li>
+                <li>You understand that if you have a Social Security Number (SSN), the IRS may require it for the EIN or tax-related application.</li>
+                <li>You authorize EvolvePA and its designated representatives to act as a Third-Party Designee where applicable, to:
+                    <ul style="margin-top: 10px;">
+                        <li>Apply for an EIN or ITIN on your behalf</li>
+                        <li>Communicate with the IRS regarding your application</li>
+                        <li>Receive, obtain, and deliver your EIN/ITIN to you</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="info-box">
+                <h3>Important Notice</h3>
+                <p>EvolvePA acts as a document filing support service and not as a government agency.</p>
+            </div>
+
+            <h2>2. Independent Document Preparation Service</h2>
+            <p>EvolvePA is an independent document preparation and support company.</p>
+            <p>We assist clients with:</p>
+            <ul>
+                <li>EIN & ITIN document preparation</li>
+                <li>Business registration filings</li>
+                <li>Tax preparation support</li>
+                <li>Compliance documentation</li>
+                <li>IRS form assistance</li>
+            </ul>
+            
+            <div class="warning-box">
+                <h3>Important: Not Affiliated with Government</h3>
+                <p>We are not affiliated with the IRS, U.S. Treasury, SSA, or any government authority. Clients may complete any of these filings themselves directly through official government channels. Our role is only to simplify, assist, and support the filing process.</p>
+            </div>
+
+            <h2>3. No Legal, Tax, or Financial Advice</h2>
+            <p>EvolvePA is not a law firm and does not provide legal, tax, or financial advice.</p>
+            <p>We do not:</p>
+            <ul>
+                <li>Review your submissions for legal accuracy</li>
+                <li>Provide legal opinions</li>
+                <li>Offer attorney-client privilege</li>
+                <li>Guarantee any outcomes with government agencies</li>
+            </ul>
+            <p>All information on our website is for general informational purposes only. For legal matters, consult a qualified attorney or tax professional.</p>
+
+            <h2>4. Accuracy & External Links</h2>
+            <p>Our website may include general resources and links to third-party websites.</p>
+            <p>EvolvePA:</p>
+            <ul>
+                <li>Does not guarantee the accuracy of external content</li>
+                <li>Is not responsible for linked websites</li>
+                <li>Does not endorse third-party information or services</li>
+            </ul>
+            <p>Use external sites at your own discretion.</p>
+
+            <h2>5. Limitation of Liability</h2>
+            <p>EvolvePA is not liable for:</p>
+            <ul>
+                <li>Errors or omissions in submitted information</li>
+                <li>Delays caused by the IRS or any government body</li>
+                <li>Your reliance on website content</li>
+                <li>Technical issues, interruptions, or system errors</li>
+                <li>Losses, damages, or penalties resulting from incorrect filing information</li>
+            </ul>
+            <p>Your sole remedy is to discontinue use of the website and services.</p>
+
+            <h2>6. Indemnification</h2>
+            <p>You agree to indemnify and hold harmless EvolvePA, its employees, officers, directors, agents, and affiliates against any claims, losses, liabilities, or damages resulting from:</p>
+            <ul>
+                <li>Your use or misuse of the website or services</li>
+                <li>Incorrect or incomplete information submitted by you</li>
+                <li>Violation of these Terms</li>
+                <li>Any disputes arising from your filings</li>
+            </ul>
+
+            <h2>7. Data Storage & Security</h2>
+            <p>Your information may be stored and processed in the United States, India, or other locations where EvolvePA or its cloud providers operate.</p>
+            <p>You are responsible for maintaining the confidentiality of your login credentials.</p>
+
+            <h2>8. No Attorney-Client Relationship</h2>
+            <p>Using EvolvePA's website or contacting us does not create an attorney-client relationship. We will not review confidential or time-sensitive legal information through website forms.</p>
+
+            <h2>9. Refund Policy</h2>
+            <div class="warning-box">
+                <h3>Important: No Refunds Policy</h3>
+                <p>Because we begin processing immediately upon receiving your application:</p>
+                <p><strong>All sales are final. No refunds are issued under any circumstances.</strong></p>
+                <p>Fees paid for EIN/ITIN/tax filing prep cannot be refunded, even if:</p>
+                <ul style="margin-top: 10px;">
+                    <li>You later obtain an SSN</li>
+                    <li>The IRS rejects or delays the application</li>
+                    <li>You fail to respond to required follow-ups</li>
+                </ul>
+                <p style="margin-top: 15px;">If you have questions before submitting your application, contact us at: <a href="mailto:Info@Evolvepa.in" style="color: #991b1b; font-weight: 600;">Info@Evolvepa.in</a></p>
+            </div>
+
+            <h2>10. Digital / Electronic Signatures</h2>
+            <p>By using our website, you agree that your electronic signature holds the same legal effect as a handwritten signature.</p>
+
+            <h2>11. Copyright Notice</h2>
+            <p>All website content, forms, and materials are the property of EvolvePA. Unauthorized reproduction or distribution is prohibited.</p>
+
+            <h2>12. Disclaimer of Warranties</h2>
+            <p>Our website and services are provided "as is" and "as available".</p>
+            <p>We do not guarantee:</p>
+            <ul>
+                <li>100% accuracy</li>
+                <li>Uninterrupted access</li>
+                <li>Government approval or processing times</li>
+                <li>Virus-free or error-free functionality</li>
+            </ul>
+
+            <h2>13. Applicable Law & Jurisdiction</h2>
+            <p>Any dispute arising from this website or Terms of Service shall be governed by the laws of the State of California, and disputes must be filed in the appropriate courts located in California, USA.</p>
+
+            <h2>14. Modifications to Terms</h2>
+            <p>EvolvePA may update or revise these Terms at any time. Continued use of the website means you accept the updated terms.</p>
+
+            <div class="contact-box">
+                <h3>Contact Information</h3>
+                <p>For questions regarding these Terms, contact:</p>
+                <p><strong>Evolve Professional Alliance LLC</strong></p>
+                <p><strong>Email:</strong> <a href="mailto:Info@Evolvepa.in">Info@Evolvepa.in</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+12054182020">+1 205-418-2020</a></p>
+                
+                <p style="margin-top: 20px;"><strong>Registered India Office:</strong></p>
+                <p><strong>Evolve Professional Alliance LLP</strong></p>
+                <p><strong>Address:</strong> P.NO. 542 E/P Sri Ramana Colony, Hyderabad, Telangana 500079</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright � 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

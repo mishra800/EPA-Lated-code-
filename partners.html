@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner with Us - EPA - EVOLVE Professional Alliance</title>
+    <meta name="description" content="Partner with EvolvePA - Reliable outsourcing solutions for CPA firms with experienced Certified Enrolled Agents.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+
+        .partners-hero {
+            background: #ffffff;
+            padding: 120px 0 80px;
+            color: #1f2937;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partners-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        .partners-hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            max-width: 900px;
+            color: #1e3a8a;
+        }
+
+        .partners-hero h1 .highlight {
+            color: #00bcd4;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .partners-hero .subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 800px;
+            color: #4b5563;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 188, 212, 0.6);
+        }
+
+        .cta-button i {
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover i {
+            transform: translateX(5px);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .content-text h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .content-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .content-text .emphasis {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin: 30px 0 20px;
+        }
+
+        .content-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        .content-image:hover {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+        .content-image img {
+            width: 100%;
+            height: 500px;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .content-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .features-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 188, 212, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 188, 212, 0.2);
+            border: 2px solid rgba(0, 188, 212, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+            color: white;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #00bcd4;
+            opacity: 0;
+            transform: scale(1);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 12px 30px rgba(0, 188, 212, 0.5);
+        }
+
+        .feature-card:hover .feature-icon::after {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            padding: 100px 0;
+            background: #f8fafc;
+            color: #1f2937;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: #4b5563;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #1f2937;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .services-showcase-grid > div:hover img {
+            transform: scale(1.05);
+        }
+
+        .services-showcase-grid > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 968px) {
+            .partners-hero h1 {
+                font-size: 42px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-text h2 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-image {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+
+            .services-showcase-grid {
+                grid-template-columns: 1fr !important;
+                gap: 25px !important;
+            }
+
+            .services-showcase-grid > div {
+                height: 280px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .partners-hero {
+                padding: 80px 0 60px;
+            }
+
+            .partners-hero h1 {
+                font-size: 32px;
+            }
+
+            .partners-hero .subtitle {
+                font-size: 17px;
+            }
+
+            .content-text h2 {
+                font-size: 28px;
+            }
+
+            .content-text p {
+                font-size: 16px;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+            .cta-section p {
+                font-size: 17px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .content-image img {
+                height: 350px;
+            }
+
+            /* Services showcase responsive */
+            section[style*="grid-template-columns: repeat(3, 1fr)"] > div {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .partners-hero {
+                padding: 60px 0 50px;
+            }
+
+            .partners-hero h1 {
+                font-size: 24px;
+                line-height: 1.3;
+            }
+
+            .partners-hero .subtitle {
+                font-size: 15px;
+            }
+
+            .content-text h2 {
+                font-size: 24px;
+            }
+
+            .content-text p {
+                font-size: 15px;
+            }
+
+            .cta-button {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 30px;
+                font-size: 16px;
+            }
+
+            .content-image img {
+                height: 280px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .feature-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 30px;
+            }
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            .cta-section p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .partners-hero h1 {
+                font-size: 22px;
+            }
+
+            .partners-hero .subtitle {
+                font-size: 14px;
+            }
+
+            .hero-badge {
+                font-size: 12px;
+                padding: 6px 16px;
+            }
+
+            .content-text h2 {
+                font-size: 22px;
+            }
+
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .content-image img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in
+                        </a>
+                    </div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right">
+                        <a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="signin.html" class="btn-signin">Sign In</a>
+                        <a href="register.html" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="partners-hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fas fa-handshake"></i> Partnership Opportunities
+            </div>
+            <h1>
+                Are You a CPA Firm Owner Looking for a <span class="highlight">Reliable Outsourcing Partner?</span><br>
+                You're at the Right Place.
+            </h1>
+            <p class="subtitle">
+                At EvolvePA, we bring you a highly skilled team of Certified Enrolled Agents with over 10 years of experience in Individual & Business Tax Preparation, Compliance, and Business Registration Services.
+            </p>
+            <a href="#contact" class="cta-button">
+                Connect with Us <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Your Trusted Extension Team</h2>
+                    <p>
+                        We specialize in supporting CPA firms, tax practitioners, and accounting professionals with accurate, timely, and confidential outsourcing solutions�delivered at your price point.
+                    </p>
+                    <p>
+                        Stop overpaying for outsourcing. Get premium-quality tax work completed efficiently, securely, and exactly the way you need it.
+                    </p>
+                    <p class="emphasis">
+                        Partner with us today and experience a seamless, cost-effective extension of your team.
+                    </p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Professional team collaboration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Showcase Section -->
+    <section style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 42px; font-weight: 700; color: #1e3a8a; margin-bottom: 15px;">Our Expertise</h2>
+                <p style="font-size: 18px; color: #6b7280; max-width: 700px; margin: 0 auto;">
+                    Comprehensive tax and business services delivered by certified professionals
+                </p>
+            </div>
+            
+            <div class="services-showcase-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div style="position: relative; border-radius: 16px; overflow: hidden; height: 300px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); transition: all 0.3s; cursor: pointer; background: white;">
+                    <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&q=80" alt="Individual Tax Preparation" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); padding: 20px; color: #1f2937; border-top: 3px solid #00bcd4;">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 5px; color: #1e3a8a;">Individual Tax Preparation</h3>
+                        <p style="font-size: 14px; color: #6b7280;">Expert 1040 tax return preparation</p>
+                    </div>
+                </div>
+
+                <div style="position: relative; border-radius: 16px; overflow: hidden; height: 300px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); transition: all 0.3s; cursor: pointer; background: white;">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="Business Tax Services" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); padding: 20px; color: #1f2937; border-top: 3px solid #00bcd4;">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 5px; color: #1e3a8a;">Business Tax Services</h3>
+                        <p style="font-size: 14px; color: #6b7280;">Complete business tax compliance</p>
+                    </div>
+                </div>
+
+                <div style="position: relative; border-radius: 16px; overflow: hidden; height: 300px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); transition: all 0.3s; cursor: pointer; background: white;">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Business Registration" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); padding: 20px; color: #1f2937; border-top: 3px solid #00bcd4;">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 5px; color: #1e3a8a;">Business Registration</h3>
+                        <p style="font-size: 14px; color: #6b7280;">Entity formation and compliance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 42px; font-weight: 700; color: #1e3a8a; margin-bottom: 15px;">Why Partner with EvolvePA?</h2>
+                <p style="font-size: 18px; color: #6b7280; max-width: 700px; margin: 0 auto;">
+                    Experience the difference of working with dedicated professionals who understand your needs
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certified Experts</h3>
+                    <p>Certified Enrolled Agents with 10+ years of experience in tax preparation and compliance</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Timely Delivery</h3>
+                    <p>Accurate and on-time completion of all tax work, exactly when you need it</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Confidential & Secure</h3>
+                    <p>Complete confidentiality and security for all your client information</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Cost-Effective</h3>
+                    <p>Premium quality services at your price point�stop overpaying for outsourcing</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Seamless Integration</h3>
+                    <p>Work as a natural extension of your team with smooth collaboration</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Scalable Solutions</h3>
+                    <p>Flexible capacity to handle your workload during peak seasons and beyond</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Certified Professionals</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Tax Returns Filed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Transform Your Practice?</h2>
+            <p>
+                Connect with us for more details and discover how EvolvePA can become your most reliable outsourcing partner.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:+12054182020" class="cta-button">
+                    <i class="fas fa-phone"></i> Call Us: +1 205-418-2020
+                </a>
+                <a href="mailto:info@evolvepa.in" class="cta-button" style="background: #1e3a8a; color: white;">
+                    <i class="fas fa-envelope"></i> Email Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole-proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright � 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

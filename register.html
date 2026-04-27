@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Register - EPA EVOLVE Professional Alliance</title>
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="register-styles.css">
+</head>
+
+<body>
+    <!-- Registration Section -->
+    <section class="register-section">
+        <div class="register-container">
+            <div class="register-left">
+                <div class="register-branding">
+                    <h1 class="register-title">File Your Taxes With<br><span class="brand-name">EVOLVEPA.IN</span></h1>
+
+                    <div class="rating-badge">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="rating-text">4.9 Rating on Facebook</p>
+                    </div>
+
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Dedicated Account Manager</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>100+ Tax Returns Filed</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p class="testimonial-text">"EPA is THE BEST Tax Consultant"</p>
+                        <p class="testimonial-author">- Satisfied Client</p>
+                    </div>
+
+                    <div class="security-badge">
+                        <div class="badge-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="badge-text">
+                            <strong>256-BIT SECURITY</strong>
+                            <p>Your data is safe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-right">
+                <div class="register-form-container">
+                    <div class="logo-container">
+                        <a href="index.html">
+                            <img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="page-logo">
+                        </a>
+                    </div>
+                    <h2 class="form-title">Secure Access</h2>
+                    <p class="admin-login-note">
+                        <i class="fas fa-info-circle"></i>
+                        Admin users can also login here using their admin email and password
+                    </p>
+
+                    <form class="register-form" id="registerForm">
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <input type="text" name="name" placeholder="Name" aria-label="Full Name" required>
+                        </div>
+
+                        <div class="mobile-input-container">
+                            <label class="mobile-label" for="mobileInput">Mobile<span class="required">*</span></label>
+                            <div class="mobile-input-wrapper dropdown">
+                                <select class="country-code-dropdown" id="countryCode" name="countryCode"
+                                    aria-label="Country Code">
+                                    <option value="" disabled selected>Country</option>
+                                    <option value="+1">+1</option>
+                                    <option value="+91">+91</option>
+                                </select>
+                                <input type="tel" name="phone" class="mobile-number-input"
+                                    placeholder="Enter your 10 digit mobile number" aria-label="Mobile Number" required
+                                    pattern="[0-9]{10}" maxlength="10" id="mobileInput">
+                            </div>
+                            <div class="error-message" id="mobileError" style="display: none;">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>Please enter a valid 10-digit mobile number</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" name="email" placeholder="Email Address" aria-label="Email Address"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" name="password" placeholder="Password" aria-label="Password"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <select name="service" required aria-label="Select Service">
+                                <option value="" disabled selected>Select Service</option>
+                                <option value="accounting">Accounting</option>
+                                <option value="business-incorporation">Business Incorporation</option>
+                                <option value="tax-preparation">Tax Preparation</option>
+                            </select>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">
+                                I authorize EPA LLC to retain my personal data. By entering your number, you agree to
+                                receive mobile messages. Message frequency varies. Message and data rates may apply. You
+                                can unsubscribe at any time by replying "STOP" or "HELP" to get help. Carriers are not
+                                liable for delayed or undelivered messages.
+                                <a href="terms-of-service.html" target="_blank">Terms of Service Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-signup">SIGNUP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Scripts -->
+    <script src="email-service.js"></script>
+    <script src="simple-auth.js"></script>
+    <script src="register-script.js"></script>
+</body>
+
+</html>

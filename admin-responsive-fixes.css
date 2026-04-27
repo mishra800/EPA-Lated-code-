@@ -1,0 +1,128 @@
+/* Mobile Navigation Toggle Styles */
+.mobile-nav-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+    z-index: 1001;
+}
+
+.mobile-nav-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.mobile-nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.mobile-nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .mobile-nav-toggle {
+        display: flex; /* Show hamburger on mobile */
+    }
+
+    .admin-header {
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .logo-section {
+        width: 100%;
+        justify-content: space-between; /* Space between logo and toggle */
+    }
+
+    .time-zones {
+        display: none; /* Hide timezones on mobile to save space, or stack them */
+    }
+
+    /* Hide nav by default on mobile */
+    .header-right .admin-nav {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        background: #34495e;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    /* Show nav when opened */
+    .header-right .admin-nav.mobile-open {
+        display: flex;
+    }
+
+    .header-right {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .user-info {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .nav-btn {
+        width: 100%;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 12px 15px;
+        text-align: left;
+        background: transparent;
+    }
+
+    .nav-btn:last-child {
+        border-bottom: none;
+    }
+
+    .admin-dropdown {
+        width: 100%;
+    }
+
+    .dropdown-toggle {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        background: rgba(0,0,0,0.2);
+        box-shadow: none;
+        display: none;
+        padding-left: 15px;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    /* Table adjustments */
+    .table-container {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+}

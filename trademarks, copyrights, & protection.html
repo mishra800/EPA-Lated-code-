@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trademarks, Copyrights & Protection | EPA - EVOLVE Professional Alliance</title>
+    <meta name="description" content="Protect your intellectual property with trademark and copyright registration services. Secure your brand, creative works, and business assets.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>KPA</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        /* IP Protection Specific Styles */
+        .ip-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop') center/cover no-repeat;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            color: white;
+            text-align: left;
+        }
+        
+        .ip-hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            max-width: 900px;
+        }
+        
+        .ip-hero p {
+            font-size: 1.25rem;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+            display: none;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .ip-hero {
+                min-height: 400px;
+                padding: 60px 0;
+            }
+            
+            .ip-hero h1 {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+        }
+        
+        .intro-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .intro-text h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .intro-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .intro-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .intro-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .intro-text ul li strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        .intro-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .intro-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .intro-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .intro-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .intro-images .img-large {
+            grid-row: span 2;
+        }
+        
+        @media (max-width: 968px) {
+            .intro-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .services-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #3d5a6b 0%, #4a6b7c 100%);
+            color: white;
+        }
+        
+        .services-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .services-text h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .services-text h2 .highlight {
+            color: #3b82f6;
+        }
+        
+        .services-text p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .services-text h3 {
+            font-size: 1.1rem;
+            color: white;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .services-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .services-text ul li {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .services-text ul li i {
+            color: #3b82f6;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        
+        .services-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .services-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .services-images .img-large {
+            grid-row: span 2;
+        }
+        
+        @media (max-width: 968px) {
+            .services-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-card ul li {
+            color: #6b7280;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .service-card ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #f97316;
+            font-weight: bold;
+        }
+        
+        .why-protect-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4e9f7 0%, #c8e3f5 100%);
+        }
+        
+        .why-protect-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .why-protect-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .why-protect-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .why-protect-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        
+        .why-protect-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .why-protect-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .why-protect-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        @media (max-width: 968px) {
+            .why-protect-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+        }
+        
+        .process-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4e9f7 0%, #c8e3f5 100%);
+        }
+        
+        .process-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .process-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .process-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .process-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        
+        .process-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .process-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .process-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .process-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .process-text ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .process-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .process-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        @media (max-width: 968px) {
+            .process-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+        }
+        
+        .cta-ip {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4e9f7 0%, #c8e3f5 100%);
+        }
+        
+        .cta-ip h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .cta-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cta-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        
+        .cta-text p {
+            font-size: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .cta-text h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .cta-text ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .cta-text ul li {
+            color: #64748b;
+            line-height: 1.8;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .cta-text ul li:before {
+            content: "?";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .cta-text .btn-get-started {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .cta-text .btn-get-started:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .cta-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 968px) {
+            .cta-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #f97316;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .ip-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .ip-hero p {
+                font-size: 1rem;
+            }
+            
+            .intro-content h2,
+            .services-section h2,
+            .why-protect-section h2,
+            .process-section h2,
+            .cta-ip h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid,
+            .reasons-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in</a></div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right"><a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="ip-hero">
+        <div class="container">
+            <h1>TRADEMARKS,<br>COPYRIGHTS, &<br>PROTECTION</h1>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Trademarks, Copyrights & Intellectual Property Protection</h2>
+                    <p>Intellectual property (IP) is one of your business's most valuable assets. Whether it's your brand name, logo, slogan, or forms of IP protection, safeguards your logos, creative works, and proprietary information from unauthorized use. It's essential that your business maintains exclusive rights to its identity, content, and innovations.</p>
+                    
+                    <h3>Key Aspects of Intellectual Property Protection:</h3>
+                    <ul>
+                        <li><strong>Trademarks</strong> ? Protect your business name, logo, slogan, or brand identity from being used by others.</li>
+                        <li><strong>Copyrights</strong> ? Secure legal ownership of original creative works, such as written content, music, art, and software.</li>
+                        <li><strong>DBA & Trade Name Protection</strong> ? Ensure you have name is legally recognized and protected from misuse.</li>
+                        <li><strong>Confidentiality Agreements</strong> ? Safeguard intellectual property by setting up strict partnerships, corporations, and business operations.</li>
+                    </ul>
+                    
+                    <p>Intellectual property protection is essential for <strong>brand security, legal enforcement, and business growth</strong>. Without proper protection, your business risks losing its unique identity or brand identity, or legal disputes. At <strong>EPA - EVOLVE Professional Alliance</strong>, we help businesses <strong>secure, maintain, and enforce their intellectual property rights</strong>, ensuring that your brand and creative works are protected. Whether you need to register a trademark, file a copyright, or establish ownership agreements, our team ensures that your business's intellectual property stays safe and protected.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="intro-images">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&auto=format&fit=crop" alt="Business documents" class="img-large">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&auto=format&fit=crop" alt="Business meeting">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&auto=format&fit=crop" alt="Signing documents">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&auto=format&fit=crop" alt="City skyline">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-content">
+                <div class="services-text">
+                    <h2>Protect Your <span class="highlight">Intellectual Property</span></h2>
+                    <p>As your business grows, protecting your brand, creative assets, and proprietary information becomes more important than ever. Whether you're launching a new product, expanding into new markets, or facing potential infringement risks, securing your trademarks, copyrights, and other intellectual property is essential to maintaining your competitive edge.</p>
+                    
+                    <h3>Key Reasons to Protect Your Intellectual Property:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <span>Prevent unauthorized use of your brand name, logo, or creative works.</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Boost credibility (align to your business identity and content.</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Enhance business value by establishing legally protected assets.</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Avoid costly legal disputes by ensuring your IP rights are properly registered and enforceable.</span></li>
+                    </ul>
+                    
+                    <p>Failing to protect your intellectual property can lead to brand confusion, lost revenue, and legal challenges. At <strong>EPA - EVOLVE Professional Alliance</strong>, we streamline the process of securing your trademarks, copyrights, and business assets. Our team will help you take the necessary steps to <strong>protect what makes your business unique</strong>.</p>
+                </div>
+                
+                <div class="services-images">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&auto=format&fit=crop" alt="Business documents" class="img-large">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&auto=format&fit=crop" alt="Business meeting">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&auto=format&fit=crop" alt="Signing documents">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Protect Section -->
+    <section class="why-protect-section">
+        <div class="container">
+            <div class="why-protect-content">
+                <div class="why-protect-image">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&auto=format&fit=crop" alt="Business documents and calculator">
+                </div>
+                
+                <div class="why-protect-text">
+                    <h2>Trademarks, Copyrights & Intellectual Property Protection</h2>
+                    <p>Protecting your business's intellectual property (IP) is critical to maintaining a competitive edge and ensuring that your creations, branding, and unique ideas remain secure. At EPA - EVOLVE Professional Alliance, we offer comprehensive services to help you safeguard your intellectual property, including Trademarks, Copyrights, and other essential protections that help define your brand and secure your business's assets.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="process-content">
+                <div class="process-image">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&auto=format&fit=crop" alt="Business documents">
+                </div>
+                
+                <div class="process-text">
+                    <h2>Trademarks & DBAs</h2>
+                    <p>A Trademark is a symbol, word, or other distinctive mark used to identify and distinguish your goods or services from others. Registering a Trademark gives your business legal protection and exclusive rights to use that mark in commerce. Additionally, a DBA (Doing Business As) name allows you to operate your business under a name other than your legal company name.</p>
+                    
+                    <h3>Key benefits of Trademarks and DBAs:</h3>
+                    <ul>
+                        <li>Protect your brand and logo from infringement</li>
+                        <li>Ensure your business has exclusive rights to its name and mark</li>
+                        <li>Build brand recognition and consumer trust</li>
+                        <li>Use a DBA to brand your business in a way that resonates with customers</li>
+                    </ul>
+                    
+                    <p>At EPA - EVOLVE Professional Alliance, we assist with registering Trademarks and filing for DBA names, providing you with legal protections and ensuring your business name is secured.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-ip">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Copyrights</h2>
+                    <p>Copyrights protect original works of authorship, including written content, artwork, music, software, and other creative works. Registering a Copyright ensures that your work is legally protected from unauthorized reproduction or distribution, helping you retain control over how your creations are used.</p>
+                    
+                    <h3>Key benefits of Copyright protection:</h3>
+                    <ul>
+                        <li>Prevent unauthorized use or reproduction of your work</li>
+                        <li>Establish clear ownership and rights to your creative work</li>
+                        <li>Enforce your rights through legal action if infringement occurs</li>
+                        <li>Provide proof of ownership in case of disputes</li>
+                    </ul>
+                    
+                    <p><strong>EPA - EVOLVE Professional Alliance</strong> helps you secure Copyrights for your creative works, giving you peace of mind and legal protection for your intellectual property.</p>
+                    
+                    <a href="tel:+12054182020" class="btn-get-started">
+                        Get Started
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="cta-image">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&auto=format&fit=crop" alt="Business professionals reviewing documents">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright ? 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

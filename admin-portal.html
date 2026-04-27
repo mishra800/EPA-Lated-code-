@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Process Admin Login - Admin Portal</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="admin-responsive-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <div class="logo-section">
+                    <img src="images/epa-logo.png" alt="EPA - EVOLVE Professional Alliance" class="admin-logo"
+                        onerror="this.src='logo image 2.png'; this.onerror=null;">
+                    <h1>EPA Admin Portal</h1>
+                    <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <div class="time-zones">
+                    <span class="timezone">PST: <span class="time" id="pst-time">4:27:41 PM</span></span>
+                    <span class="timezone">MST: <span class="time" id="mst-time">4:27:41 PM</span></span>
+                    <span class="timezone">CST: <span class="time" id="cst-time">4:27:41 PM</span></span>
+                    <span class="timezone">EST: <span class="time" id="est-time">4:27:41 PM</span></span>
+                    <span class="timezone">IST: <span class="time" id="ist-time">4:27:41 AM</span></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="user-info">Logged in as <strong>jagadesh</strong></span>
+                <nav class="admin-nav" id="adminNav">
+                    <a href="#" class="nav-btn">Home</a>
+                    <a href="#" class="nav-btn">Training</a>
+                    <a href="#" class="nav-btn">View Client Status</a>
+                    <a href="#" class="nav-btn">Raise a Ticket</a>
+
+                    <!-- Admin Dropdown Menu -->
+                    <div class="admin-dropdown">
+                        <button class="nav-btn dropdown-toggle" id="adminDropdownToggle">
+                            <i class="fas fa-user-cog"></i> Admin <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="adminDropdownMenu">
+                            <a href="#" class="dropdown-item" onclick="openChangePasswordModal()">
+                                <i class="fas fa-key"></i> Change Password
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="openAddAdminModal()">
+                                <i class="fas fa-user-plus"></i> Add New Admin
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item logout-btn" onclick="confirmLogout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="content-header">
+                <h2>Real-Time Client Status Dashboard</h2>
+                <div class="header-actions">
+                    <button class="search-btn" id="manualRefreshBtn" onclick="manualRefresh()">
+                        <i class="fas fa-sync-alt"></i> Check for New Registrations
+                    </button>
+                    <button class="search-btn" onclick="openUploadDocumentModal()"
+                        style="background: #17a2b8; color: white;">
+                        <i class="fas fa-file-upload"></i> Documents Upload
+                    </button>
+                    <button class="search-btn" onclick="manualSync()" style="background: #ffc107; color: #212529;">
+                        <i class="fas fa-sync"></i> Sync Users
+                    </button>
+                    <div class="results-info">
+                        Loading real-time data...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Section -->
+            <div class="assignment-section">
+                <div class="assign-group">
+                    <label>Assign To:</label>
+                    <select class="assign-select">
+                        <option>Select</option>
+                        <option>Admin</option>
+                        <option>Manager</option>
+                        <option>Support</option>
+                    </select>
+                    <button class="assign-btn">Assign</button>
+                </div>
+            </div>
+
+            <!-- Client Data Table -->
+            <div class="table-container">
+                <table class="client-table">
+                    <thead>
+                        <!-- Header Row with integrated search -->
+                        <tr>
+                            <th>
+                                <div class="header-content">
+                                    <input type="checkbox" id="select-all">
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchClientId"
+                                        placeholder="Search Box">
+                                    <div class="header-title">CLIENT ID</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchFirstName"
+                                        placeholder="Search Box">
+                                    <div class="header-title">FIRST NAME</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchLastName"
+                                        placeholder="Search Box">
+                                    <div class="header-title">LAST NAME</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchEmail" placeholder="Search Box">
+                                    <div class="header-title">EMAIL ID</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchPhone" placeholder="Search Box">
+                                    <div class="header-title">PHONE NUMBER</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchService"
+                                        placeholder="Search Box">
+                                    <div class="header-title">SERVICE SELECTED</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchRegistrationDate"
+                                        placeholder="Search Box">
+                                    <div class="header-title">REGISTRATION DATE</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" placeholder="Search Box" disabled>
+                                    <div class="header-title">CHANGE STATUS</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchDocuments"
+                                        placeholder="Search Box">
+                                    <div class="header-title">DOCUMENTS</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchTimezone"
+                                        placeholder="Search Box">
+                                    <div class="header-title">TIMEZONE</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" id="searchPayment"
+                                        placeholder="Search Box">
+                                    <div class="header-title">PAYMENT STATUS</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <input type="text" class="column-search" placeholder="Search Box" disabled>
+                                    <div class="header-title">ACTIONS</div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="header-content">
+                                    <select class="column-search status-dropdown" id="searchStatus">
+                                        <option value="">All Status</option>
+                                        <option value="Tax Schedule Pending">Tax Schedule Pending</option>
+                                        <option value="Documents Pending">Documents Pending</option>
+                                        <option value="Preparation Pending">Preparation Pending</option>
+                                        <option value="Review Pending">Review Pending</option>
+                                        <option value="Payment Pending">Payment Pending</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                    <div class="header-title">STATUS</div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientTableBody">
+                        <!-- Real-time client data will be loaded here -->
+                        <tr id="noDataRow">
+                            <td colspan="14" style="text-align: center; padding: 40px; color: #6c757d;">
+                                <div style="font-size: 18px; margin-bottom: 10px;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: #007bff;"></i>
+                                </div>
+                                <p>Loading real-time client data...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <span class="close" onclick="closeChangePasswordModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeChangePasswordModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Admin Modal -->
+    <div class="modal" id="addAdminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Admin</h3>
+                <span class="close" onclick="closeAddAdminModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addAdminForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" name="adminUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminName">Full Name</label>
+                        <input type="text" id="adminName" name="adminName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" name="adminPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminRole">Role</label>
+                        <select id="adminRole" name="adminRole" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="superadmin">Super Admin</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeAddAdminModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Admin</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div class="modal" id="uploadDocumentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Client Document</h3>
+                <span class="close" onclick="closeUploadDocumentModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="uploadDocumentForm">
+                    <div class="form-group">
+                        <label for="uploadClientId">Client ID *</label>
+                        <input type="text" id="uploadClientId" name="uploadClientId" required
+                            placeholder="Enter Client ID (e.g. EPA001)" oninput="autoFillClientName()">
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadClientName">Client Name</label>
+                        <input type="text" id="uploadClientName" name="uploadClientName" readonly
+                            placeholder="Auto-filled based on Client ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadFile">Select Document *</label>
+                        <input type="file" id="uploadFile" name="uploadFile" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadMessage">Message/Description</label>
+                        <textarea id="uploadMessage" name="uploadMessage" rows="3"
+                            placeholder="Enter a message for the client..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeUploadDocumentModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Upload Document</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Scripts -->
+    <script src="admin-portal-script.js"></script>
+
+    <script>
+        // Initialize admin portal when DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            // Clean up any duplicate scroll indicators first
+            const existingIndicators = document.querySelectorAll('.mobile-scroll-indicator');
+            existingIndicators.forEach(indicator => indicator.remove());
+
+            // Initialize the main admin portal
+            const adminPortal = new RealTimeAdminPortal();
+
+            // Initialize admin dropdown and modals
+            initializeAdminDropdown();
+            initializeModalEventListeners();
+
+            // Always initialize mobile navigation (it will check screen size internally)
+            initializeMobileNavigation();
+
+            // Initialize mobile enhancements if on mobile
+            if (window.innerWidth <= 768) {
+                initializeAdminMobileTouchEnhancements();
+                enhanceMobileTableScroll();
+                fixAdminMobileViewportHeight();
+
+                console.log('Admin portal mobile enhancements initialized');
+            }
+
+            // Re-initialize mobile features on window resize
+            window.addEventListener('resize', function () {
+                // Mobile navigation handles its own resize logic
+                if (window.innerWidth <= 768) {
+                    // Re-initialize mobile-specific features
+                    initializeAdminMobileTouchEnhancements();
+                    enhanceMobileTableScroll(); // This will remove existing indicators first
+                    fixAdminMobileViewportHeight();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

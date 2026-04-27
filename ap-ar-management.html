@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts Payable & Receivable Management | FilingExpress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ap-ar-management-styles.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    
+    <!-- Fix for blue scrollbar line and button visibility -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px !important;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d2d2d !important;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4a4a !important;
+            border-radius: 4px !important;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5a5a5a !important;
+        }
+        html, body {
+            border: none !important;
+            outline: none !important;
+            overflow-x: hidden !important;
+        }
+        .header {
+            border: none !important;
+            outline: none !important;
+            overflow: visible !important;
+            width: 100% !important;
+        }
+        .navbar {
+            border: none !important;
+            outline: none !important;
+            overflow: visible !important;
+        }
+        .container {
+            max-width: 100% !important;
+            padding: 0 40px !important;
+        }
+        .nav-wrapper {
+            border: none !important;
+            outline: none !important;
+            overflow: visible !important;
+            padding-right: 0 !important;
+            gap: 15px !important;
+            width: 100% !important;
+        }
+        .nav-office-hours {
+            border: none !important;
+            outline: none !important;
+            margin-left: auto !important;
+            padding: 0 15px !important;
+            flex-shrink: 0 !important;
+        }
+        .nav-auth-buttons {
+            border: none !important;
+            outline: none !important;
+            display: flex !important;
+            gap: 12px !important;
+            flex-shrink: 0 !important;
+            padding-right: 0 !important;
+        }
+        .btn-signin, .btn-register, .btn-schedule-call {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            flex-shrink: 0 !important;
+            white-space: nowrap !important;
+        }
+    </style>
+</head>
+<body>
+
+       <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="https://evolvepa.in" class="website-link">
+                            <i class="fas fa-home"></i> info@evolvepa.in
+                        </a>
+                    </div>
+                    <div class="top-bar-center">
+                        <span class="address"><i class="fas fa-map-marker-alt"></i> 30 N Gould St, Sheridan, WY 82801, USA</span>
+                        <a href="https://cal.com/evolvepa" target="_blank" class="btn-schedule-call">Schedule a Call <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="top-bar-right">
+                        <a href="tel:+12054182020" class="top-phone-link">
+                            <i class="fas fa-phone-alt"></i> Have Any Questions +1 205-418-2020
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo"><a href="index.html"><img src="images/epa-logo.png" alt="EPA - Evolve Professional Alliance" class="logo-image"></a></div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="our-company.html">Our Company</a></li>
+                        <li class="dropdown">
+                            <a href="#services">Services / Departments <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="accounting.html">Accounting <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                                        <li><a href="fractional.html">Fractional CFO</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="legal-entity-and-business-management.html">Legal Entity & Business Management <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li class="dropdown-submenu">
+                                            <a href="new-formulation.html">New Formations <i class="fas fa-chevron-right"></i></a>
+                                            <ul class="dropdown-submenu-menu">
+                                                <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                                <li><a href="corporation.html">Corporations</a></li>
+                                                <li><a href="partnership.html">Partnerships</a></li>
+                                                <li><a href="Sole Proprietorships.html">Sole Proprietorships</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="annual-reports.html">Annual Reports & BOI Reporting</a></li>
+                                        <li><a href="Registered Agent Services.html">Registered Agent Services</a></li>
+                                        <li><a href="Company Documents.html">Company Documents</a></li>
+                                        <li><a href="Trademarks, Copyrights, & Protection.html">Trademarks, Copyrights, & Protection</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#filing-internationals">Filing Services for Internationals <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="ein-packages.html">EINs</a></li>
+                                        <li><a href="itin-packages.html">ITINs</a></li>
+                                        <li><a href="Company Formation For Non US Persons.html">Company Formation For Non US Persons</a></li>
+                                        <li><a href="Foreign Tax Withholding.html">Foreign Tax Withholding</a></li>
+                                        <li><a href="Multi-National Companies.html">Multi-National Companies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="tax-preparation.html">Tax <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="tax-preparation.html">Tax Preparation</a></li>
+                                        <li><a href="tax-planning.html">Tax Planning</a></li>
+                                        <li><a href="tax-advisory.html">Tax Advisory</a></li>
+                                        <li><a href="sales-tax-services.html">Sales Tax Services</a></li>
+                                        <li><a href="payroll-tax-services.html">Payroll Tax Services</a></li>
+                                    </ul>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#resources">Resources <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                               
+                                <li><a href="annual-reports.html">Annual Reports Deadlines</a></li>
+                                <li><a href="tax-calendar.html">Tax Calendar</a></li>
+                                <li><a href="forms-templates.html">Forms & Templates</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="file-now.html">File Now <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="a new company.html">A New Company <i class="fas fa-chevron-right"></i></a>
+                                    <ul class="dropdown-submenu-menu">
+                                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                                        <li><a href="corporation.html">Corporations</a></li>
+                                        <li><a href="partnership.html">Partnerships</a></li>
+                                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="itin-packages.html">ITIN</a></li>
+                                <li><a href="ein-packages.html">EIN</a></li>
+                                <li><a href="tax-preparation.html">Income Taxes</a></li>
+                                <li><a href="sales-tax-services.html">Sales & Use Taxes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partners.html">Partners</a></li>
+                        </ul>
+                    <div class="nav-office-hours">
+                        <span>Office Hours: Mon - Sat: 5:00 am - 04:00 pm CT</span>
+                    </div>
+                    <div class="nav-auth-buttons">
+                        <a href="#" class="btn-signin">Sign In</a>
+                        <a href="#" class="btn-register">Register</a>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-line">ACCOUNTS PAYABLE</span>
+                    <span class="hero-title-line">& RECEIVABLES</span>
+                    <span class="hero-title-line">MANAGEMENT</span>
+                </h1>
+                <button class="btn-book-call" id="bookCallBtn">
+                    <span>Book a Call</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Split -->
+    <section class="services-split">
+        <div class="container">
+            <div class="why-choose-content">
+                <div class="why-choose-image">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80" alt="Business professionals discussing accounts">
+                </div>
+                
+                <div class="why-choose-text">
+                    <h2>Why Choose <span class="highlight-text">EVOLVE</span>?</h2>
+                    <p class="intro-text">Choosing EVOLVE for accounts payable and receivables management means partnering with a team that prioritizes accuracy and efficiency. We reduce administrative burdens and provide real-time insights into your cash flow, empowering you to stay ahead in a competitive market. Trust us to handle the details so you can focus on scaling your business.</p>
+                    
+                    <ul class="benefits-list">
+                        <li>Accuracy & Compliance</li>
+                        <li>Real-Time Cash Flow Insights</li>
+                        <li>Reduced Administrative Burden</li>
+                    </ul>
+                    
+                    <div class="stats-badges">
+                        <div class="stat-badge blue">
+                            <div class="badge-content">
+                                <span class="badge-title">Nearly a Decade</span>
+                                <span class="badge-subtitle">Of Excellence</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-badge dark">
+                            <div class="badge-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="badge-info">
+                                <span class="badge-percentage">98%</span>
+                                <span class="badge-label">Consulting Success</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-badge dark">
+                            <div class="badge-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="badge-info">
+                                <span class="badge-label-small">Have Any Questions</span>
+                                <span class="badge-phone">+1 205-418-2020</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="benefits-main-title">Accounts Receivable: Managing Getting Paid</h2>
+            
+            <div class="benefits-content-wrapper">
+                <div class="benefits-content">
+                    <div class="benefits-text">
+                        <h3>Optimize Your Cash Flow with EVOLVE</h3>
+                        <p>Managing cash flow starts with ensuring timely and accurate collections. At EVOLVE, we streamline your invoicing process to help you get paid faster. From generating and sending invoices to monitoring outstanding payments, we ensure your accounts receivable are organized and up-to-date. By reducing delays and minimizing unpaid invoices, we improve your cash flow and financial stability.</p>
+                        
+                        <p class="how-we-help">How We Help:</p>
+                        <ul class="help-list">
+                            <li>Faster Payments</li>
+                            <li>Organized Accounts Receivable</li>
+                            <li>Financial Stability</li>
+                        </ul>
+                        
+                        <a href="https://cal.com/evolvepa" class="btn-book-call-benefits"><span>Book a Call</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="benefits-image">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80" alt="Managing cash flow and payments">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="team-showcase">
+                <div class="team-left">
+                    <h2 class="team-title">Meet Our Professional Consultancy Team</h2>
+                    <div class="team-stats">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <p class="team-description">
+                        A Certified Enrolled Agent with over 10 years of experience in U.S. taxation, including 1040 HNI and business tax, gained from Big 4 and mid-tier accounting firms. Shivakumar leads the firm with deep expertise and strategic insight in complex tax matters.
+                    </p>
+                </div>
+                <div class="team-right">
+                    <div class="team-member-card">
+                        <div class="member-image">
+                            <img src="epa.jpeg" alt="Shivakumar Nenavath, EA - Founder">
+                        </div>
+                        <h3 class="member-name">Shivakumar Nenavath, EA</h3>
+                        <p class="member-title">Founder of Evolve Professional Alliance</p>
+                        <p class="member-description" style="font-size: 13px; color: #6c757d; margin-top: 10px; line-height: 1.5;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="ap-process">
+                <div class="process-content-ap">
+                    <h2 class="process-title-ap">Accounts Payable: Managing Bills, Creditors, and Vendors</h2>
+                    <p class="process-intro-ap">Effortless Accounts Payable Management with EPA - EVOLVE Professional Alliance</p>
+                    
+                    <div class="process-steps-ap">
+                        <div class="process-step-ap">
+                            <div class="step-header-ap">
+                                <span class="step-num-ap">01</span>
+                                <span class="step-divider-ap">?</span>
+                                <h3 class="step-title-ap">Timely Payments</h3>
+                            </div>
+                            <p class="step-description-ap">We track due dates to ensure bills are paid on time.</p>
+                        </div>
+                        
+                        <div class="process-step-ap">
+                            <div class="step-header-ap">
+                                <span class="step-num-ap">02</span>
+                                <span class="step-divider-ap">?</span>
+                                <h3 class="step-title-ap">Avoid Late Fees</h3>
+                            </div>
+                            <p class="step-description-ap">Prevent penalties and maintain a strong financial reputation.</p>
+                        </div>
+                        
+                        <div class="process-step-ap">
+                            <div class="step-header-ap">
+                                <span class="step-num-ap">03</span>
+                                <span class="step-divider-ap">?</span>
+                                <h3 class="step-title-ap">Vendor Relationship Management</h3>
+                            </div>
+                            <p class="step-description-ap">Strengthen trust with consistent, on-time payments.</p>
+                        </div>
+                        
+                        <div class="process-step-ap">
+                            <div class="step-header-ap">
+                                <span class="step-num-ap">04</span>
+                                <span class="step-divider-ap">?</span>
+                                <h3 class="step-title-ap">Simplified Process</h3>
+                            </div>
+                            <p class="step-description-ap">Reduce administrative workload and streamline payment management.</p>
+                        </div>
+                        
+                        <div class="process-step-ap">
+                            <div class="step-header-ap">
+                                <span class="step-num-ap">05</span>
+                                <span class="step-divider-ap">?</span>
+                                <h3 class="step-title-ap">Business Growth Focus</h3>
+                            </div>
+                            <p class="step-description-ap">Free up time to concentrate on scaling your business.</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://cal.com/evolvepa" class="btn-book-call-ap"><span>Book a Call</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="process-image-ap">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Professional managing accounts payable">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="budget-main-title">Managing Budgets, Cash & Resource Allocation</h2>
+            <p class="budget-subtitle">Effective cash management is key to sustainable growth. Our team provides expert guidance on:</p>
+            
+            <div class="budget-grid">
+                <div class="budget-card">
+                    <div class="budget-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Budget Creation & Tracking</h3>
+                    <p>Develop and monitor budgets to maintain financial control.</p>
+                </div>
+                
+                <div class="budget-card featured">
+                    <div class="budget-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Cash Flow Monitoring</h3>
+                    <p>Analyze trends to ensure steady financial health.</p>
+                </div>
+                
+                <div class="budget-card">
+                    <div class="budget-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Efficient Resource Allocation</h3>
+                    <p>Optimize spending to align with business goals.</p>
+                </div>
+            </div>
+            
+            <p class="budget-footer-text">With EPA - EVOLVE Professional Alliance, you'll always have a clear view of your financial position, enabling smarter decisions.</p>
+            
+            <a href="https://cal.com/evolvepa" class="btn-book-call-budget"><span>Book a Call</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+   
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Contact Us Section -->
+                <div class="footer-section footer-contact">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-acronym">EPA</div>
+                            <div class="logo-line"></div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">
+                                <span class="logo-evolve">Evolve</span>
+                                <span class="logo-professional">Professional</span>
+                                <span class="logo-alliance">Alliance</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="footer-heading">CONTACT US</h4>
+                    <p>30 N Gould St, Sheridan, WY 82801, USA</p>
+                    <p>Office: +1 307-269-8527 (Fax)</p>
+                    <p>U.S. Mobile Numbers:</p>
+                    <p>+1 205-418-2020</p>
+                    <p>+1 855-415-7589</p>
+                    <p style="margin-top: 15px;">India Phone Number:</p>
+                    <p>+91 80966 18260</p>
+                    <p style="margin-top: 15px;">Email: <a href="mailto:Info@evolvepa.in">Info@evolvepa.in</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Evolve-Professional-Alliance/61583180274236/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/evolve_professional_alliance/?igsh=MXY4cTBvODF4d2huOA%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@EvolveProfessionalAllienceLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Accounting Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">ACCOUNTING</h4>
+                    <ul>
+                        <li><a href="bookkeeping (1).html">Monthly Bookkeeping</a></li>
+                        <li><a href="catch-up-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                        <li><a href="ap-ar-management.html">Receivables & Bills Management</a></li>
+                        <li><a href="financial-reporting.html">Financial Reporting</a></li>
+                        <li><a href="payroll-services.html">Payroll Services</a></li>
+                        <li><a href="fractional.html">Fractional CFO</a></li>
+                    </ul>
+                </div>
+                
+                <!-- New Formations Section -->
+                <div class="footer-section">
+                    <h4 class="footer-heading">NEW FORMATIONS</h4>
+                    <ul>
+                        <li><a href="llc.html">Limited Liability Company (LLC)</a></li>
+                        <li><a href="corporation.html">Corporations</a></li>
+                        <li><a href="partnership.html">Partnerships</a></li>
+                        <li><a href="sole proprietorships.html">Sole Proprietorships</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Section -->
+                <div class="footer-section footer-newsletter">
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email *" required>
+                        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="footer-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>McAfee</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>VeriSign</span>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">EPA - Evolve Professional Alliance is an independent professional services organization and not a law firm. We do not offer legal advice. All services and products are subject to our Terms of Use and Privacy Policy. Information shared with EPA - Evolve Professional Alliance is not covered under attorney-client privilege.</p>
+                <div class="footer-links">
+                    <a href="terms-of-service.html">Terms Of Service</a> | <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+                <p class="copyright">Copyright ? 2026 EPA - EVOLVE Professional Alliance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal Popup -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">We're here to help.</h2>
+                <div class="modal-contact-info">
+                    <p>Have Any Questions</p>
+                    <a href="tel:+12054182020">(205) 418-2020</a>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <span>CLOSE</span>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone*</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceOption">Select option*</label>
+                    <select id="serviceOption" name="serviceOption" required>
+                        <option value="">Select a service</option>
+                        <option value="accounting">Accounting Services</option>
+                        <option value="tax-preparation">Tax Preparation</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="business-formation">Business Formation</option>
+                        <option value="ein">EIN Services</option>
+                        <option value="itin">ITIN Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="ap-ar-management-script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

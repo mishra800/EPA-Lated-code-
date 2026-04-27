@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 180" width="950" height="180">
+  <defs>
+    <style>
+      .logo-text { fill: #2d3e50; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
+      .logo-subtext { fill: #2d3e50; font-family: Arial, Helvetica, sans-serif; font-weight: 600; }
+    </style>
+  </defs>
+  
+  <!-- EPA Letters -->
+  <g class="logo-text">
+    <!-- E -->
+    <rect x="10" y="10" width="50" height="110" rx="5"/>
+    <rect x="60" y="10" width="80" height="30" rx="5"/>
+    <rect x="60" y="50" width="70" height="30" rx="5"/>
+    <rect x="60" y="90" width="80" height="30" rx="5"/>
+    
+    <!-- P -->
+    <rect x="170" y="10" width="50" height="110" rx="5"/>
+    <path d="M 220 10 L 280 10 Q 320 10 320 40 Q 320 70 280 70 L 220 70 Z" fill="#2d3e50"/>
+    
+    <!-- A -->
+    <path d="M 380 120 L 350 10 L 400 10 L 430 120 Z" fill="#2d3e50"/>
+    <path d="M 430 120 L 460 10 L 410 10 L 380 120 Z" fill="#2d3e50"/>
+    <rect x="370" y="70" width="70" height="20" rx="3"/>
+  </g>
+  
+  <!-- Line under EPA -->
+  <rect x="10" y="135" width="440" height="8" rx="4" fill="#2d3e50"/>
+  
+  <!-- Evolve Professional Alliance Text -->
+  <text x="10" y="170" class="logo-subtext" font-size="28">Evolve Professional Alliance</text>
+</svg>
